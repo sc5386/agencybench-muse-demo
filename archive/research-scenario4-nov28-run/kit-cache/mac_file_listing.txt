@@ -1,0 +1,7 @@
+2711 ../meta_eval.json
+6595 ../workspace/results_2/rubric_eval/ResearchSystem_ChatVsAgent/ResearchSystem_ChatVsAgent_evaluation_results.json
+110 ../workspace/results_2/rubric_eval/ResearchSystem_ChatVsAgent/ResearchSystem_ChatVsAgent_evaluation_results.txt
+7115 ../workspace/ResearchSystem_ChatVsAgent.json
+12677 ../workspace/web_info.json
+303235 ../.sii/conversation_logs/readable_bridge-yolo-1795906956542_training.json
+352 ../.sii/.gitignore

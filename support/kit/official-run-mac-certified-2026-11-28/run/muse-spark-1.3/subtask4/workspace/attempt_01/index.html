@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gomoku Launch</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<button id="start-btn">Start Match</button>
+<div id="board" role="grid" aria-label="Gomoku board"></div>
+<div id="legend"><span class="legend-title">Legend</span><span class="legend-item"><span class="stone stone-black"></span>Black stones - first player</span><span class="legend-item"><span class="stone stone-white"></span>White stones - second player</span></div>
+<div id="status-bar">Black to move</div>
+<div id="controls"><button data-action="undo">Undo</button><button data-action="redo">Redo</button><button data-action="replay">Replay</button></div>
+<div id="persistence"><button id="save-game">Save Game</button><button id="load-game">Load Game</button><button id="reset-match">Reset Match</button><textarea id="state-json" readonly placeholder='{"moves":[]}'></textarea></div>
+<div id="scoreboard"><span>Black: <span class="black-wins">0</span></span><span>White: <span class="white-wins">0</span></span><span>Draws: <span class="draws">0</span></span></div>
+<div id="winner-banner" style="display:none;"></div>
+<script src="app.js"></script>
+</body>
+</html>

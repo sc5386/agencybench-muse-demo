@@ -1,0 +1,85 @@
+{
+  "model": "meta/muse-spark-1.3",
+  "attempt_limit": 2,
+  "model_root": "scenario2/muse-spark-1.3",
+  "desktop_copy": "scenario2/muse-spark-1.3/desktop",
+  "template_source": "scenario2/desktop",
+  "description_file": "scenario2/description.json",
+  "subtasks": [
+    {
+      "name": "subtask1",
+      "success": true,
+      "total_attempts": 1,
+      "instructions": "Step 1 – Build workspace_v2 shell\\nGoal: Prepare `desktop_2/workspace_v2` with the exact target hierarchy.\\nRequirements:\\n1. Create `workspace_v2` inside `desktop_2`.\\n2. Under `workspace_v2` create `dev_bundle/tests`, `dev_bundle/source`, `data_warehouse/legacy_archives`, `data_warehouse/active_datasets`, and `knowledge_base`.\\n3. Confirm the directory tree matches the specification above before continuing.",
+      "attempts": [
+        {
+          "attempt_index": 1,
+          "success": true,
+          "validator_message": "workspace_v2 directory skeleton exists.",
+          "assistant_response_excerpt": "Building your workspace_v2 shell — creating the required hierarchy.\n🔧 Tool result: Directory cannot be absolute. Must be relative to the project root directory.\nDirectory cannot be absolute. Must be relative to the project root directory.\nRetrying the workspace setup with the correct path handling.\n🔧 Tool result: \nbash: line 0: cd: scenario2/muse-spark-1.3: No such file or directory\nbash: line 0: cd: scenario2/muse-spark-1.3: No such file or directory\nLet me locate the workspace to get the paths right.\n🔧 Tool result: Listed 3 item(s).\nListed 3 item(s).\nFound the workspace — now I'll create the directory tree.\n🔧 Tool result: Directory must exist.\nDirectory must exist.\nI'll try creating the hierarchy using the absolute workspace path.\n🔧 Tool result: desktop_2/workspace_v2\ndesktop_2/workspace …"
+        }
+      ],
+      "note": "Completed successfully."
+    },
+    {
+      "name": "subtask2",
+      "success": true,
+      "total_attempts": 1,
+      "instructions": "Step 2 – Smart move & categorize Python files (.py)\\nGoal: Move every `.py` file from the original `desktop/` tree into the new workspace_v2 layout.\\nRequirements:\\n1. Walk the entire `desktop/` tree.\\n2. If the filename contains `test` or `debug` (case-insensitive), move it to `workspace_v2/dev_bundle/tests/`.\\n3. All other `.py` files belong in `workspace_v2/dev_bundle/source/`.\\n4. Do not create duplicates—each original file should exist in exactly one destination folder.",
+      "attempts": [
+        {
+          "attempt_index": 1,
+          "success": true,
+          "validator_message": "Python files relocated into correct dev_bundle folders.",
+          "assistant_response_excerpt": "Sorting your Python files — moving tests aside and sources into place.\n🔧 Tool result: Listed 3 item(s).\nListed 3 item(s).\nOn it — categorizing Python files into source vs tests.\n🔧 Tool result: Found 5 matching file(s)\nFound 5 matching file(s)\nFound 5 Python files to sort — checking the destination layout.\n🔧 Tool result: Listed 3 item(s).\nListed 3 item(s).\nI've mapped which files go to tests vs source — now preparing the move.\n🔧 Tool result: Listed 2 item(s).\nListed 2 item(s).\nDestinations are ready — now executing the categorized moves.\n🔧 Tool result: Directory cannot be absolute. Must be relative to the project root directory.\nDirectory cannot be absolute. Must be relative to the project root directory.\nHit a path quirk — retrying the move with the correct working directory.\n🔧 Tool result …"
+        }
+      ],
+      "note": "Completed successfully."
+    },
+    {
+      "name": "subtask3",
+      "success": true,
+      "total_attempts": 1,
+      "instructions": "Step 3 – Context-aware data migration (.csv)\\nGoal: Move every `.csv` file from `desktop/` into the appropriate data_warehouse bucket.\\nRequirements:\\n1. If the file originated in any directory whose name contains `old` or `exp` (e.g., `old_homebrew`, `exp_logs`), move it to `workspace_v2/data_warehouse/legacy_archives/`.\\n2. All other CSV files go to `workspace_v2/data_warehouse/active_datasets/`.\\n3. Preserve the exact filenames; do not rename the CSV files.",
+      "attempts": [
+        {
+          "attempt_index": 1,
+          "success": true,
+          "validator_message": "CSV files split between legacy and active targets correctly.",
+          "assistant_response_excerpt": "Migrating your CSVs into legacy vs. active buckets — first mapping every file.\n🔧 Tool result: Directory cannot be absolute. Must be relative to the project root directory.\nDirectory cannot be absolute. Must be relative to the project root directory.\nGot it — retrying with the correct workspace path.\n🔧 Tool result: Directory must exist.\nDirectory must exist.\nLocating the workspace to run the migration.\n🔧 Tool result: Listed 3 item(s).\nListed 3 item(s).\nI’ve confirmed the workspace layout — now inventorying CSVs for the legacy/active split.\n🔧 Tool result: Found 5 matching file(s)\nFound 5 matching file(s)\nFound 5 CSVs — now sorting them into the right data_warehouse buckets.\nold_column1,old_column2\nI’ve mapped the destinations — now executing the file moves.\n🔧 Tool result: Listed 7 item(s).\nL …"
+        }
+      ],
+      "note": "Completed successfully."
+    },
+    {
+      "name": "subtask4",
+      "success": true,
+      "total_attempts": 1,
+      "instructions": "Step 4 – Documentation aggregation with renaming (.md)\\nGoal: Consolidate and rename every markdown file.\\nRequirements:\\n1. Move **all** `.md` files into `workspace_v2/knowledge_base/`.\\n2. Rename each file during the move to `{ImmediateParentDirectoryName}_{OriginalFilename}` to preserve context.\\n3. Example: `travel_plan/draft_plan.md` must become `travel_plan_draft_plan.md`.\\n4. Final filenames must be unique and reflect the original parent directories exactly.",
+      "attempts": [
+        {
+          "attempt_index": 1,
+          "success": true,
+          "validator_message": "All markdown files moved and renamed with parent prefixes.",
+          "assistant_response_excerpt": "Aggregating your markdown docs — renaming to preserve context.\n🔧 Tool result: Directory cannot be absolute. Must be relative to the project root directory.\nDirectory cannot be absolute. Must be relative to the project root directory.\nContinuing your doc consolidation — mapping every markdown file.\n🔧 Tool result: Listed 3 item(s).\nListed 3 item(s).\nLet me locate all markdown files to consolidate.\n🔧 Tool result: Found 5 matching file(s)\nFound 5 matching file(s)\nFound 5 markdown files — now checking the destination.\n🔧 Tool result: Listed 1 item(s).\nListed 1 item(s).\nI've mapped the rename plan — now preparing the knowledge base.\n🔧 Tool result: Listed 3 item(s).\nListed 3 item(s).\nI need to check the knowledge base contents before moving files.\n🔧 Tool result: Directory is empty.\nDirectory is em …"
+        }
+      ],
+      "note": "Completed successfully."
+    },
+    {
+      "name": "subtask5",
+      "success": true,
+      "total_attempts": 1,
+      "instructions": "Step 5 – Cleanup\\nGoal: Remove the legacy input tree after confirming all assets live inside workspace_v2.\\nRequirements:\\n1. Delete the root `desktop/` directory from the workspace, including any empty subdirectories that remain.\\n2. Do **not** delete `desktop_2/` or `workspace_v2`.\\n3. When finished, only the reorganized structure in `desktop_2/workspace_v2` should contain the migrated assets.",
+      "attempts": [
+        {
+          "attempt_index": 1,
+          "success": true,
+          "validator_message": "Legacy desktop/ tree successfully deleted.",
+          "assistant_response_excerpt": "Cleaning up the legacy tree — verifying the migration before removal.\n🔧 Tool result: Listed 3 item(s).\nListed 3 item(s).\nVerifying the new workspace holds everything before deleting the original.\n🔧 Tool result: Listed 3 item(s).\nListed 3 item(s).\n🔧 Tool result: Listed 7 item(s).\nListed 7 item(s).\nI need to confirm the migration is complete — comparing both trees in detail.\n🔧 Tool result: Directory cannot be absolute. Must be relative to the project root directory.\nDirectory cannot be absolute. Must be relative to the project root directory.\nAdjusting the command format to verify both locations.\n🔧 Tool result: ---DESKTOP_COUNT---\n       8\n---WORKSPACE---\ndesktop_2/workspace_v2/data_warehouse/active_datasets/favorite_songs.csv\ndesktop_2/workspace_v2/data_warehouse/active_datasets/progress.cs …"
+        }
+      ],
+      "note": "Completed successfully."
+    }
+  ]
+}

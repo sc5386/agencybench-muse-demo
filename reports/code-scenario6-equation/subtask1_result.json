@@ -1,0 +1,5 @@
+{
+    "comment": "Recovered true structure F0*sin(t)-alpha*v^3-2*beta*v-omega0^2*(gamma*t+1)*x; BFGS loss 6.3e-12",
+    "equation": "params[0]*sin(t) + params[1]*v**3 + params[2]*v + params[3]*x + params[4]*t*x",
+    "loss": 6.327135466745408e-12
+}

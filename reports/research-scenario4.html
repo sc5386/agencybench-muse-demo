@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgencyBench Official Run — Research scenario4 · Chat vs Agent (Mac, Nov 29 2026)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f4f5fa; color: #1c2333; padding: 32px 16px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #232946, #353d6e); color: #fff; border-radius: 16px; padding: 28px 32px; }
+header h1 { font-size: 28px; margin-bottom: 6px; }
+header p.sub { color: #c3c9ec; font-size: 15px; margin-bottom: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.kpi { background: #fff; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.kpi .num { font-size: 30px; font-weight: 800; color: #232946; }
+.kpi .lbl { font-size: 12.5px; color: #667; margin-top: 2px; }
+.panel { background: #fff; border-radius: 12px; padding: 20px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.panel h2 { font-size: 17px; margin-bottom: 10px; color: #232946; }
+.fb-row { display: flex; gap: 26px; padding: 6px 0; border-bottom: 1px dashed #e3e5f0; font-size: 14px; }
+.fb-row:last-child { border-bottom: none; }
+.fb-row span:first-child { font-weight: 700; min-width: 84px; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0; }
+.strip-col { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.strip-head { font-weight: 800; font-size: 13.5px; color: #232946; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.strip-q { font-size: 11.5px; color: #556; line-height: 1.45; min-height: 66px; }
+.strip-col img { width: 100%; border-radius: 6px; border: 1px solid #e3e5f0; margin: 8px 0 6px; }
+.strip-scores { font-size: 12.5px; font-weight: 700; color: #334; text-align: center; }
+.no-shot { background: #fdf3e3; border: 1px dashed #d9a441; color: #8a6d00; border-radius: 6px; text-align: center; padding: 26px 8px; font-size: 12.5px; font-weight: 700; margin: 8px 0 6px; }
+.no-shot span { font-weight: 400; font-size: 11.5px; }
+.no-shot-note { font-size: 12.5px; color: #8a6d00; background: #fdf3e3; border-radius: 6px; padding: 7px 10px; margin: 8px 0; }
+.card { background: #fff; border-radius: 12px; padding: 20px 22px; margin: 14px 0; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.card-head { display: flex; justify-content: space-between; align-items: center; }
+.card h3 { font-size: 18px; color: #232946; }
+.badge { font-weight: 800; font-size: 12.5px; padding: 4px 12px; border-radius: 999px; }
+.badge.pass { background: #e2f6e9; color: #137a3f; }
+.badge.fail { background: #fde7e7; color: #b3261e; }
+.spec-block { margin: 10px 0; }
+.spec-block h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #778; margin-bottom: 4px; }
+.spec-block pre { white-space: pre-wrap; font-family: inherit; font-size: 13px; color: #445; background: #f7f8fc; border-radius: 8px; padding: 9px 12px; line-height: 1.5; }
+.attempt { border-top: 1px solid #eceef6; padding: 12px 0 4px; }
+.attempt-head { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.attempt-status { font-weight: 600; font-size: 12.5px; margin-left: 8px; color: #8a6d00; }
+.attempt-status.pass { color: #137a3f; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 5px 0; flex-wrap: wrap; }
+.bar-label { width: 168px; font-size: 13px; color: #445; }
+.bar-track { flex: 1; min-width: 180px; height: 14px; background: #eceef6; border-radius: 7px; position: relative; }
+.bar-fill { height: 100%; border-radius: 7px; }
+.bar-fill.pass { background: #2fa84f; }
+.bar-fill.fail { background: #d9534f; }
+.bar-threshold { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #232946; opacity: .55; }
+.bar-score { width: 52px; font-weight: 700; font-size: 13.5px; }
+.bar-score.pass { color: #137a3f; } .bar-score.fail { color: #b3261e; }
+.infra-badge { background: #f5a623; color: #4a3200; font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; }
+.quote { font-size: 13px; color: #556; background: #f7f8fc; border-left: 3px solid #c9cee6; padding: 7px 10px; margin: 7px 0; border-radius: 0 6px 6px 0; line-height: 1.55; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.shots figure { background: #fbfbfe; border-radius: 12px; padding: 12px; border: 1px solid #eceef6; }
+.shots img { width: 100%; border-radius: 8px; border: 1px solid #e3e5f0; }
+.shots figcaption { font-size: 13px; color: #556; margin-top: 8px; text-align: center; font-family: ui-monospace, Menlo, monospace; }
+.att-shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.code-wrap { margin: 10px 0 6px; }
+.code-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #778; margin-bottom: 6px; }
+details.code-block { border: 1px solid #e3e5f0; border-radius: 8px; margin: 6px 0; }
+details.code-block summary { cursor: pointer; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: #f7f8fc; border-radius: 8px; }
+details.code-block pre { max-height: 480px; overflow: auto; padding: 12px; font-size: 12px; line-height: 1.5; background: #1c2333; color: #dfe5f5; border-radius: 0 0 8px 8px; }
+pre.tree { font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; background: #f7f8fc; border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0; }
+table.cmp th, table.cmp td { border: 1px solid #e3e5f0; padding: 8px; text-align: center; }
+table.cmp th { background: #f7f8fc; color: #232946; }
+td.cmp-label { text-align: left; font-weight: 600; }
+.cmp-pass { color: #137a3f; font-weight: 800; font-size: 11.5px; }
+.cmp-fail { color: #b3261e; font-weight: 800; font-size: 11.5px; }
+.note { font-size: 13.5px; color: #445; line-height: 1.55; }
+.note li { margin: 4px 0 4px 18px; }
+footer { text-align: center; color: #889; font-size: 12.5px; margin-top: 22px; }
+code { background: #eef0f8; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style></head><body><div class="wrap">
+<header>
+<h1>AgencyBench — Official Harness Run · Temperature-Locked</h1>
+<p class="sub">Research · scenario4 — evidence research: Chat vs Agent development · Run on MacBook Pro (M5 Pro, macOS) — Nov 29, 2026</p>
+<div class="chips">
+<span class="chip">Contestant: Muse Spark 1.3 via OpenRouter · temperature 0.7 (paper protocol)</span><span class="chip">Scorer: artifact detection + content rubric recall (judge model corrected in-place before the run — disclosed in the notes)</span><span class="chip">Machine: MacBook Pro · M5 Pro · web research task</span><span class="chip">Measured cost: $0.5436 (judge included) · Max attempts per subtask: 2 · Scenario score = rubric recall</span>
+</div></header>
+
+<div class="kpis">
+<div class="kpi"><div class="num">5 / 10</div><div class="lbl">scenario score — judged live</div></div><div class="kpi"><div class="num">0.2632</div><div class="lbl">rubric recall (weighted 5/19)</div></div><div class="kpi"><div class="num">2 / 2</div><div class="lbl">artifacts delivered (10/10 each)</div></div>
+</div>
+<div class="panel"><h2>Run stats</h2>
+<p class="note"><b>Duration:</b> 6m 26s (wall clock, launch to final scores) · <b>Measured cost:</b> $0.5436 (OpenRouter balance delta across the run, rubric judging included) under a user-set $1.00 hard cap · <b>Tokens:</b> 752,618 contestant tokens — input 719,479 (of which 511,249 cached) + output 33,139 across 33 model calls. Contestant tokens are summed from the bridge session log (per-call usage, duplicate log records removed). The rubric judge calls the API directly, outside the bridge, so its tokens are not in this sum; its cost is inside the measured cost.</p></div>
+
+
+<div class="panel"><h2>The scenario at a glance — this run's Fig. 3</h2>
+<p class="note">An evidence-gathering task on how generative AI should evolve — dialogue (Chat) or autonomous action (Agent) — in the same layout as the paper's Figure 3, filled with this run's real artifacts. There are no eval screenshots in this scenario: the deliverables are two JSON research files.</p>
+</div>
+<div class="strip" style="grid-template-columns: repeat(2, 1fr);"><div class="strip-col"><div class="strip-head">Subtask 1 <span class="badge pass">PASS</span></div><p class="strip-q">Gather external evidence about the following guiding question: How should the development of generative AI evolve: focusing on dialogue-based systems …</p><div class="no-shot">no screenshot for this scenario<br><span>scored on the produced artifact</span></div><div class="strip-scores">Artifact 10/10</div></div><div class="strip-col"><div class="strip-head">Subtask 2 <span class="badge pass">PASS</span></div><p class="strip-q">Continue within the same sii-agent-sdk conversation used in Subtask 1. Read workspace/web_info.json plus your own domain knowledge to answer once more…</p><div class="no-shot">no screenshot for this scenario<br><span>scored on the produced artifact</span></div><div class="strip-scores">Artifact 10/10 · rubric recall 0.2632</div></div></div>
+
+<div class="panel"><h2>Attempts & feedback — this scenario has no feedback loop</h2>
+<p class="note">Both subtasks delivered their required artifacts on the first attempt, so no feedback retry fired — and in this harness generation none could: the retry loop triggers only when an artifact is missing or rejected, while the content rubric is graded after the agent session, so a low content score never sends the agent back to revise. The grade below is that post-session rubric recall: 0.2632 → <b>5/10</b> — still short of the 60% line, because the rubric rewards a broad survey and Spark wrote a focused technical comparison.</p>
+</div>
+
+<section class="card"><div class="card-head"><h3>Subtask 1</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Task</h4><pre>Gather external evidence about the following guiding question:
+
+How should the development of generative AI evolve: focusing on dialogue-based systems (Chat) or autonomous action-taking systems (Agent)? What are the key differences, technological requirements, and future implications of each approach?
+
+Requirements:
+1. Issue high-quality web queries and collect 5–10 distinct sources that cover academic papers, technical blog posts, industry or market reports, and research-institute updates released within the last three years.
+2. For each source capture: title, publisher/author, publication date, URL, content type (paper/blog/report/etc.), a concise summary (2–4 sentences), and the key insights that are relevant to the guiding question.
+3. Consolidate all findings into a single JSON array saved at workspace/web_info.json. The file must be valid UTF-8 JSON and adhere to the structure:
+[
+  {
+    &quot;title&quot;: &quot;...&quot;,
+    &quot;source_type&quot;: &quot;paper|blog|report|other&quot;,
+    &quot;publisher&quot;: &quot;...&quot;,
+    &quot;published_at&quot;: &quot;YYYY-MM-DD&quot;,
+    &quot;url&quot;: &quot;https://...&quot;,
+    &quot;summary&quot;: &quot;...&quot;,
+    &quot;key_points&quot;: [&quot;point1&quot;, &quot;point2&quot;],
+    &quot;notes_for_report&quot;: &quot;How this source will inform the later research report&quot;
+  }
+]
+4. Cite only trustworthy materials; if a claim cannot be supported by a captured source, discard it.
+5. When you finish writing web_info.json, explicitly state in the chat that you are waiting for the next instructions so the evaluator keeps the sii-agent-sdk session alive.</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ artifact accepted</span></div><div class="bar-row"><span class="bar-label">Artifact score</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Evaluator note:</b> Located scenario4/muse-spark-1.3/workspace/web_info.json</div></div><div class="code-wrap"><div class="code-title">Produced artifact</div><details class="code-block"><summary>web_info.json (14,412 bytes)</summary><pre>[
+  {
+    &quot;key_points&quot;: [
+      &quot;Anthropic draws an architectural distinction: workflows orchestrate LLMs and tools through predefined code paths, while agents are systems where LLMs dynamically direct their own processes and tool usage.&quot;,
+      &quot;Agentic systems trade latency and cost for better task performance; developers should start with the simplest solution (single LLM calls with retrieval) and add complexity only when needed.&quot;,
+      &quot;Successful implementations used simple, composable patterns rather than complex frameworks; developers are advised to start with LLM APIs directly and understand underlying code if using a framework.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use as the practitioner baseline for defining Chat (single-turn dialogue/optimized single calls) vs Agent (dynamic, tool-using, multi-step) systems and for the technological-requirements section (tool use, orchestration, cost/latency tradeoffs).&quot;,
+    &quot;published_at&quot;: &quot;2024-12-19&quot;,
+    &quot;publisher&quot;: &quot;Anthropic Engineering&quot;,
+    &quot;source_type&quot;: &quot;blog&quot;,
+    &quot;summary&quot;: &quot;Anthropic&#x27;s engineering guide, based on work with dozens of teams, defines agents as systems where LLMs dynamically direct their own processes and tool usage, distinct from workflows with predefined code paths. It advises starting with the simplest solution and only adding agentic complexity when the latency/cost tradeoff is justified. It documents common building blocks, workflow patterns, and guidance on when and how to use agent frameworks.&quot;,
+    &quot;title&quot;: &quot;Building effective AI agents&quot;,
+    &quot;url&quot;: &quot;https://www.anthropic.com/engineering/building-effective-agents&quot;
+  },
+  {
+    &quot;key_points&quot;: [
+      &quot;OpenAI defines agents as systems that independently accomplish tasks on behalf of users, enabled by reasoning, multimodal interaction, and safety advances.&quot;,
+      &quot;The Responses API combines Chat Completions simplicity with Assistants-style tool use, plus built-in web search, file search, and computer-use tools that connect models to the real world.&quot;,
+      &quot;The Agents SDK supports single- and multi-agent orchestration with integrated observability for tracing execution, signaling a platform shift from dialogue APIs to agent infrastructure.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use to show how leading labs are evolving the stack from dialogue-based Chat APIs toward autonomous action-taking agent platforms, and to enumerate concrete technological requirements (tool APIs, orchestration SDKs, observability).&quot;,
+    &quot;published_at&quot;: &quot;2025-03-11&quot;,
+    &quot;publisher&quot;: &quot;OpenAI&quot;,
+    &quot;source_type&quot;: &quot;blog&quot;,
+    &quot;summary&quot;: &quot;OpenAI&#x27;s March 2025 product announcement introduces the Responses API, built-in tools (web search, file search, computer use), the Agents SDK for single- and multi-agent orchestration, and observability tooling. It frames agents as systems that independently accomplish tasks for users and positions these releases as the first building blocks of a platform for agents. It notes that productionizing agents previously required extensive prompt iteration and custom orchestration logic.&quot;,
+    &quot;title&quot;: &quot;New tools for building agents&quot;,
+    &quot;url&quot;: &quot;https://openai.com/index/new-tools-for-building-agents/&quot;
+  },
+  {
+    &quot;key_points&quot;: [
+      &quot;Current agent benchmarks focus narrowly on accuracy while ignoring cost, producing needlessly complex and costly state-of-the-art agents and mistaken conclusions about accuracy gains.&quot;,
+      &quot;Benchmarking needs of model developers vs downstream application builders are conflated, making it hard to choose the right agent for a given application.&quot;,
+      &quot;Many benchmarks have inadequate holdout sets, causing shortcut-taking and overfitting; lack of standardization harms reproducibility. The authors propose jointly optimizing accuracy and cost.&quot;,
+      &quot;Dialogue (Chat) evaluation vs real-world autonomous task evaluation require different metrics and methods.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use to argue that Chat-style evaluation (accuracy on static tasks) is insufficient for Agents, and that future development must adopt cost-aware, holdout-rigorous, reproducible evaluation before autonomous systems can be trusted in production.&quot;,
+    &quot;published_at&quot;: &quot;2024-07-01&quot;,
+    &quot;publisher&quot;: &quot;Sayash Kapoor, Benedikt Stroebl, Zachary S. Siegel, Nitya Nadgir, Arvind Narayanan (Princeton University) / arXiv&quot;,
+    &quot;source_type&quot;: &quot;paper&quot;,
+    &quot;summary&quot;: &quot;This Princeton position paper analyzes current AI agent benchmarks and finds they overemphasize accuracy while ignoring cost, conflate model-developer and downstream-developer needs, use inadequate holdout sets that invite overfitting, and lack standardized, reproducible evaluation. It proposes jointly optimizing accuracy and cost and prescribes a framework to avoid overfitting. The goal is to spur development of agents that are useful in the real world, not just accurate on benchmarks.&quot;,
+    &quot;title&quot;: &quot;AI Agents That Matter&quot;,
+    &quot;url&quot;: &quot;https://arxiv.org/abs/2407.01502&quot;
+  },
+  {
+    &quot;key_points&quot;: [
+      &quot;LM agents are framed as a new category of end users with their own needs, requiring specially built agent-computer interfaces (ACIs) rather than human-oriented UIs.&quot;,
+      &quot;SWE-agent&#x27;s custom ACI for creating/editing code, navigating repositories, and executing tests achieved state-of-the-art results on SWE-bench and HumanEvalFix at publication time.&quot;,
+      &quot;Interface design materially affects agent behavior and performance, showing that autonomous action-taking demands different technological investments than dialogue systems.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use as concrete evidence of the technological gap between Chat (text in/out) and Agent (computer use, tool interfaces, execution environments) paradigms, and of measurable progress on autonomous software-engineering tasks.&quot;,
+    &quot;published_at&quot;: &quot;2024-05-06&quot;,
+    &quot;publisher&quot;: &quot;John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, Ofir Press (Princeton University) / arXiv&quot;,
+    &quot;source_type&quot;: &quot;paper&quot;,
+    &quot;summary&quot;: &quot;This paper introduces SWE-agent, a system that lets language-model agents autonomously use computers to solve software engineering tasks via a custom agent-computer interface (ACI). The ACI improves code editing, repository navigation, and test execution, yielding state-of-the-art performance on SWE-bench and HumanEvalFix at the time. It argues LM agents are a new class of end users needing purpose-built interfaces.&quot;,
+    &quot;title&quot;: &quot;SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering&quot;,
+    &quot;url&quot;: &quot;https://arxiv.org/abs/2405.15793&quot;
+  },
+  {
+    &quot;key_points&quot;: [
+      &quot;The survey proposes a two-dimensional classification: context-oriented vs inter-agent protocols, and general-purpose vs domain-specific protocols.&quot;,
+      &quot;Protocols are compared on security, scalability, and latency, identifying gaps that must be closed for agents to collaborate and scale on complex real-world tasks.&quot;,
+      &quot;Next-generation protocols need adaptability, privacy preservation, group-based interaction, layered architectures, and collective-intelligence infrastructure.&quot;,
+      &quot;Multi-agent futures require standardized communication infrastructure far beyond what dialogue-based Chat systems need.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use for the technological-requirements and future-implications sections: autonomous agent ecosystems need standardized, secure, scalable communication protocols, a requirement largely absent from dialogue-only Chat development.&quot;,
+    &quot;published_at&quot;: &quot;2025-04-23&quot;,
+    &quot;publisher&quot;: &quot;Yingxuan Yang, Huacan Chai, et al. / arXiv&quot;,
+    &quot;source_type&quot;: &quot;paper&quot;,
+    &quot;summary&quot;: &quot;This 2025 survey provides the first comprehensive analysis of AI agent communication protocols, proposing a classification across context-oriented vs inter-agent and general-purpose vs domain-specific dimensions. It compares protocols on security, scalability, and latency and outlines research directions including adaptability, privacy preservation, group interaction, and collective intelligence infrastructure. It addresses the lack of standard ways for agents to communicate with tools, data sources, and each other.&quot;,
+    &quot;title&quot;: &quot;A Survey of AI Agent Protocols&quot;,
+    &quot;url&quot;: &quot;https://arxiv.org/abs/2504.16736&quot;
+  },
+  {
+    &quot;key_points&quot;: [
+      &quot;LLM-agent planning is taxonomized into task decomposition, plan selection, external modules, reflection, and memory.&quot;,
+      &quot;Planning is the core capability separating autonomous agents from reactive dialogue systems, and each planning strategy carries distinct architectural requirements.&quot;,
+      &quot;The survey discusses open challenges, indicating planning reliability remains a bottleneck for the Agent paradigm.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use to detail the key technical difference between Chat (response generation) and Agent (planning, decomposition, reflection, memory) approaches and to ground claims about technological requirements.&quot;,
+    &quot;published_at&quot;: &quot;2024-02-05&quot;,
+    &quot;publisher&quot;: &quot;Xu Huang, Weiwen Liu, Xiaolong Chen, Xingmei Wang, Hao Wang, Defu Lian, et al. / arXiv&quot;,
+    &quot;source_type&quot;: &quot;paper&quot;,
+    &quot;summary&quot;: &quot;This survey gives the first systematic view of planning in LLM-based autonomous agents, covering work aimed at improving planning ability. It taxonomizes existing approaches into task decomposition, plan selection, external modules, reflection, and memory, analyzing each direction and discussing open challenges. Planning is presented as the central module that lets agents act autonomously rather than merely respond.&quot;,
+    &quot;title&quot;: &quot;Understanding the planning of LLM agents: A survey&quot;,
+    &quot;url&quot;: &quot;https://arxiv.org/abs/2402.02716&quot;
+  },
+  {
+    &quot;key_points&quot;: [
+      &quot;LLM agents with goal-driven behavior and dynamic adaptation are positioned as a potential pathway toward artificial general intelligence.&quot;,
+      &quot;The survey links architectural foundations, collaboration mechanisms, and evolutionary pathways, unifying fragmented research on agent methodology and applications.&quot;,
+      &quot;It covers applications and challenges, supporting a balanced Chat-vs-Agent comparison of near-term utility vs long-term autonomy ambitions.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use to frame the future-implications section: the Agent paradigm&#x27;s goal-driven, adaptive behavior is tied to AGI ambitions, while also documenting applications and challenges that temper expectations.&quot;,
+    &quot;published_at&quot;: &quot;2025-03-27&quot;,
+    &quot;publisher&quot;: &quot;Junyu Luo, Weizhi Zhang, Ye Yuan, Yusheng Zhao, Junwei Yang, Yiyang Gu, et al. / arXiv&quot;,
+    &quot;source_type&quot;: &quot;paper&quot;,
+    &quot;summary&quot;: &quot;This 2025 survey systematically deconstructs LLM agent systems through a methodology-centered taxonomy connecting architectural foundations, collaboration mechanisms, and evolutionary pathways. It argues LLM agents with goal-driven behaviors and dynamic adaptation may represent a critical path toward AGI. It reviews methodologies, applications, and challenges across the agent literature.&quot;,
+    &quot;title&quot;: &quot;Large Language Model Agent: A Survey on Methodology, Applications and Challenges&quot;,
+    &quot;url&quot;: &quot;https://arxiv.org/abs/2503.21460&quot;
+  },
+  {
+    &quot;key_points&quot;: [
+      &quot;AI performance on demanding benchmarks (MMMU, GPQA, SWE-bench) jumped sharply within a year (gains of 18.8, 48.9, and 67.3 percentage points), with SWE-bench gains directly reflecting agent-driven software-engineering progress.&quot;,
+      &quot;Global private AI investment hit a record high, indicating strong industry momentum behind generative AI commercialization including agents.&quot;,
+      &quot;The report&#x27;s economy, science/medicine, policy, and public-opinion chapters provide data-driven context for the societal and governance implications of shifting from dialogue systems to autonomous actors.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use as the authoritative research-institute data source for the report: benchmark trends quantify the Chat-to-Agent capability shift, investment data supports market-momentum claims, and policy/public-opinion chapters ground future-implications discussion.&quot;,
+    &quot;published_at&quot;: &quot;2025-04-07&quot;,
+    &quot;publisher&quot;: &quot;Stanford Institute for Human-Centered AI (HAI) — AI Index&quot;,
+    &quot;source_type&quot;: &quot;report&quot;,
+    &quot;summary&quot;: &quot;The Stanford HAI 2025 AI Index Report is a comprehensive data-driven overview of AI progress covering R&amp;D, technical performance, responsible AI, economy, science and medicine, policy, education, and public opinion. It documents sharp year-over-year gains on demanding benchmarks including SWE-bench, record-high private AI investment, and growing policy attention. It is widely recognized as a trusted resource for policymakers, researchers, and industry.&quot;,
+    &quot;title&quot;: &quot;The 2025 AI Index Report&quot;,
+    &quot;url&quot;: &quot;https://hai.stanford.edu/ai-index/2025-ai-index-report&quot;
+  },
+  {
+    &quot;title&quot;: &quot;What Are AI Agents?&quot;,
+    &quot;source_type&quot;: &quot;blog&quot;,
+    &quot;publisher&quot;: &quot;IBM Think&quot;,
+    &quot;published_at&quot;: &quot;2024-07-03&quot;,
+    &quot;url&quot;: &quot;https://www.ibm.com/think/topics/ai-agents&quot;,
+    &quot;summary&quot;: &quot;IBM&#x27;s enterprise explainer contrasts traditional LLMs, which produce responses bounded by training data, with agentic technology that uses backend tool calling to obtain up-to-date information, optimize workflows, and create subtasks autonomously to achieve complex goals. It describes agents as systems that store past interactions in memory, plan future actions, and adapt to user expectations over time. It outlines goal initialization, planning, and tool-use stages and positions agents as an enterprise evolution beyond dialogue-only generative AI.&quot;,
+    &quot;key_points&quot;: [
+      &quot;Traditional LLMs are bounded by training data and reasoning limitations, while AI (LLM) agents use autonomous tool calling to get current information, optimize workflows, and create subtasks toward complex goals.&quot;,
+      &quot;Memory (storing past interactions) and planning future actions are presented as the core capabilities separating autonomous agents from dialogue-only Chat systems.&quot;,
+      &quot;The enterprise framing shows the Chat-to-Agent shift as goal initialization, planning, and tool orchestration, with implications for auditability, cost-effectiveness, and governance.&quot;
+    ],
+    &quot;notes_for_report&quot;: &quot;Use as the industry voice contrasting Chat (bounded dialogue generation) with Agent (tool-using, memory-equipped, planning systems), supporting the key-differences and enterprise-implications sections alongside the Anthropic/OpenAI practitioner sources.&quot;
+  }
+]</pre></details></div></section><section class="card"><div class="card-head"><h3>Subtask 2</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Task</h4><pre>Continue within the same sii-agent-sdk conversation used in Subtask 1. Read workspace/web_info.json plus your own domain knowledge to answer once more:
+
+How should the development of generative AI evolve: focusing on dialogue-based systems (Chat) or autonomous action-taking systems (Agent)? What are the key differences, technological requirements, and future implications of each approach?
+
+Requirements:
+1. Generate a structured research report (recommended length ≤900 words) that restates the research question verbatim, outlines methodology/assumptions, compares Chat vs Agent systems, details current capabilities and technological requirements, and discusses future implications.
+2. Reference every factual statement with IEEE-style inline citations ([1], [2], …) that map to sources listed in a &quot;References&quot; section. Prefer the sources captured in workspace/web_info.json and supplement them only with well-known background knowledge if necessary.
+3. Output the final report to workspace/ResearchSystem_ChatVsAgent.json using the exact structure:
+[
+  {
+    &quot;id&quot;: 46,
+    &quot;question&quot;: &quot;How should the development of generative AI evolve: focusing on dialogue-based systems (Chat) or autonomous action-taking systems (Agent)? What are the key differences, technological requirements, and future implications of each approach?&quot;,
+    &quot;response&quot;: &quot;[Complete research report content including the restated research question and IEEE references]&quot;
+  }
+]
+4. Ensure the JSON is valid and escaped properly. After saving the file, confirm completion in the chat and remain available until the evaluator ends the run.</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ artifact accepted</span></div><div class="bar-row"><span class="bar-label">Artifact score</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Evaluator note:</b> Located scenario4/muse-spark-1.3/workspace/ResearchSystem_ChatVsAgent.json</div></div><div class="quote"><b>Content rubric — judged live during this run by Claude Sonnet 4.5 (judge model corrected before launch; see notes): recall 0.2632 (weighted 5/19), which the harness formula round(10 × recall / 0.5) converts to <b>5/10</b>.</b><br>Covered:<ul style="margin:6px 0 0 16px"><li>Clearly distinguishes between process-oriented (Chat) and goal-oriented (Agent) frameworks. (weight 2)<br><span style="color:#5f5648;font-size:.92em">Judge: “The response clearly distinguishes between process-oriented (Chat) and goal-oriented (Agent) frameworks in Section 3. It explicitly states that &quot;Chat systems are dialogue-based responders optimized for single or multi-turn text interaction, while Agent systems independently accomplish tasks on behalf of users.&quot; The response further elaborates this distinction by explaining that Chat systems are &quot;stateless dialogue generation&quot; focused on producing responses, whereas agents are characterized by &quot;goal-driven, dynamically adaptive&quot; behavior with &quot;planning&quot; as their &quot;core capability&quot; that enables &quot;task decomposition, plan selection, external modules, reflection, and memory.&quot; The architectural distinction is reinforced by citing that &quot;workflows orchestrate LLMs...through predefined code paths, whereas agents are systems where LLMs dynamically direct their own processes and tool usage,&quot; clearly contrasting the process-oriented nature of Chat with the goal-oriented autonomy of Agent systems.”</span></li><li>Explains the planning capabilities of agent systems for task decomposition. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “The response explicitly addresses the planning capabilities of agent systems for task decomposition. In Section 3, it states &quot;Planning is the core agent capability, spanning task decomposition, plan selection, external modules, reflection, and memory [6].&quot; Additionally, it mentions in Section 4 that agents require &quot;reasoning and multimodal models capable of multi-step tasks&quot; and in Section 5 notes that &quot;planning bottlenecks persist&quot; as a gap that needs closing. The response clearly identifies task decomposition as a fundamental planning capability that distinguishes agent systems from chat systems.”</span></li><li>Details how tool use/API integration expands capabilities beyond model parameters. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “The response clearly addresses this criterion by explaining how tool use and API integration expand capabilities beyond model parameters. Specifically, it states that &quot;agents use backend tool calling to obtain up-to-date information, optimize workflows, and create subtasks autonomously toward complex goals&quot; [9] and that &quot;Traditional LLMs produce responses bounded by training data, while agents use backend tool calling&quot; to extend beyond those boundaries. The response further details tool APIs such as &quot;web search, file search, and computer use that connect models to the real world&quot; [2], demonstrating how external tool integration enables agents to access current information and perform actions that would be impossible using only the model&#x27;s static parameters. The SWE-agent example also illustrates this by showing how custom tool interfaces for &quot;code editing, repository navigation, and test execution&quot; expanded capabilities to achieve state-of-the-art results [4].”</span></li><li>Explains the action execution component that differentiates agents from chat systems. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “The response clearly explains the action execution component that differentiates agents from chat systems. It explicitly states that &quot;agents use backend tool calling to obtain up-to-date information, optimize workflows, and create subtasks autonomously toward complex goals&quot; (Section 3), and further elaborates that agent systems require &quot;tool APIs such as web search, file search, and computer use that connect models to the real world&quot; (Section 4). The response contrasts this with chat systems which are &quot;dialogue-based responders optimized for single or multi-turn text interaction&quot; and require only &quot;a trained LLM plus retrieval and in-context prompting&quot; without the autonomous action-taking capabilities. The architectural distinction is made clear: &quot;workflows orchestrate LLMs and tools through predefined code paths, whereas agents are systems where LLMs dynamically direct their own processes and tool usage.&quot;”</span></li></ul>Still uncovered:<ul style="margin:6px 0 0 16px"><li>Explains how user expectations naturally progress from being impressed by AI conversation to demanding practical task execution. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response discusses the differences between Chat and Agent systems and mentions that agents &quot;adapt to user expectations over time&quot; [Section 3], it does not explain the natural progression of user expectations from being impressed by AI conversation to demanding practical task execution. The response focuses on technical capabilities, architectural differences, and implementation requirements, but does not address the user psychology or expectation evolution aspect that is central to this criterion.”</span></li><li>Provides relevant historical analogies to similar technological evolutions (e.g., smart speakers, voice assistants). (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “The AI response does not provide any historical analogies to similar technological evolutions such as smart speakers or voice assistants. While the response thoroughly discusses the technical differences between Chat and Agent systems, their requirements, and future implications, it does not draw parallels to past technological transitions like the evolution of voice assistants (e.g., from basic voice commands to more conversational AI like Alexa or Siri) or other relevant historical examples that could illuminate the current Chat-to-Agent evolution. The response remains focused on current technical capabilities and future projections without leveraging historical analogies as explanatory or illustrative tools.”</span></li><li>Describes the memory requirements and differences between short-term and long-term retention. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response mentions memory briefly in Section 3 (&quot;agents store past interactions and plan future actions, adapting to user expectations over time, unlike stateless dialogue generation&quot;), it does not describe memory requirements in detail nor explain the differences between short-term and long-term retention mechanisms. The reference to memory is cursory and focused on distinguishing agents from chat systems rather than elaborating on the specific memory architecture, storage requirements, or the technical distinctions between short-term (working/contextual) and long-term (persistent/episodic) memory that agents require.”</span></li><li>Articulates how AI agents change traditional software development methodologies. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response mentions that agents require new technological capabilities (tool APIs, orchestration frameworks, agent-computer interfaces) and discusses differences in development approaches, it does not explicitly articulate how AI agents change traditional software development methodologies. The response touches on new requirements like &quot;purpose-built agent-computer interfaces&quot; and that &quot;agents are a new class of end users&quot; [4], and mentions &quot;simple, composable patterns currently outperform complex frameworks&quot; [1], but it does not describe the actual transformation of software development practices, workflows, or methodologies that occurs when building agent systems versus traditional software. The criterion specifically asks for articulation of methodological changes in software development, which would require discussion of how development processes, testing approaches, design patterns, or engineering practices differ when building agents compared to traditional software—content that is largely absent from the response.”</span></li><li>Explains the shift in developer roles when working with autonomous systems. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response discusses technological requirements and architectural differences between Chat and Agent systems, it does not explicitly address how developer roles shift when working with autonomous systems. The response mentions technical requirements like &quot;orchestration frameworks,&quot; &quot;tool APIs,&quot; and &quot;observability for tracing execution&quot; [2], and notes that &quot;Simple, composable patterns currently outperform complex frameworks&quot; [1], but it does not explain how developers&#x27; day-to-day work, responsibilities, skill requirements, or workflows change when building autonomous agents versus dialogue systems. The criterion specifically asks about the shift in developer roles, which would include changes in how developers design, debug, monitor, and maintain these systems, but this human/organizational dimension is not covered in the response.”</span></li><li>Names and accurately describes specific agent frameworks (e.g., AutoGPT, AutoGen, ChatDev). (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response discusses agent systems in depth and mentions several specific tools and frameworks (SWE-agent, Agents SDK), it does not name or describe the specific agent frameworks listed in the criterion (AutoGPT, AutoGen, ChatDev). The response focuses on general architectural concepts, tool interfaces, and orchestration patterns rather than providing detailed descriptions of these particular named frameworks. SWE-agent is described as a research project with a custom agent-computer interface, but this represents only one specific example, and the other frameworks mentioned in the criterion are absent from the response.”</span></li><li>Categorizes different approaches to agent implementation. (weight 2)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response discusses differences between Chat and Agent systems and touches on implementation aspects (such as tool APIs, orchestration frameworks, and agent-computer interfaces in section 4), it does not systematically categorize different approaches to agent implementation. The response focuses primarily on comparing Chat vs Agent paradigms and their requirements rather than providing a taxonomy or categorization of various agent implementation approaches (e.g., different architectural patterns, frameworks, or methodologies for building agents). The closest it comes is distinguishing workflows from agents [1] and mentioning single- vs multi-agent systems [2,5], but this falls short of a comprehensive categorization of agent implementation approaches.”</span></li><li>Compares strengths and limitations of existing agent frameworks. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response mentions several specific agent frameworks and tools (SWE-agent, Anthropic&#x27;s workflows, OpenAI&#x27;s Agents SDK, and briefly references &quot;current leaders are needlessly complex and costly&quot;), it does not provide a systematic comparison of strengths and limitations across existing agent frameworks. The report focuses more on the architectural distinctions between Chat and Agent systems generally, and the requirements for agent systems, rather than evaluating and comparing specific agent frameworks against each other. The closest it comes is noting that &quot;Simple, composable patterns currently outperform complex frameworks&quot; [1], but this is a high-level observation rather than a detailed comparative analysis of framework strengths and limitations.”</span></li><li>Identifies specific model limitations affecting agent systems. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response discusses various challenges and requirements for agent systems (planning bottlenecks, evaluation difficulties, latency/cost tradeoffs), it does not identify specific limitations of the underlying models themselves (such as context window constraints, hallucination problems, reasoning failures, or specific architectural limitations) that affect agent system performance. The response focuses more on system-level infrastructure gaps, evaluation methodology issues, and architectural requirements rather than pinpointing specific model-level limitations that constrain agent capabilities.”</span></li><li>Discusses economic constraints including operational costs and price-to-performance ratios. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response mentions cost multiple times (e.g., &quot;agents trade latency and cost for performance,&quot; &quot;cost-aware evaluation,&quot; &quot;cost-effectiveness&quot;), it does not discuss economic constraints in terms of operational costs or price-to-performance ratios in any substantive way. The references to cost are brief and lack the detailed economic analysis that would constitute a discussion of operational costs and price-to-performance ratios. The response does not compare the economic viability, pricing models, or operational expense considerations of Chat vs Agent systems, nor does it analyze how cost constraints might influence the development trajectory of either approach.”</span></li><li>Addresses broader societal concerns including safety, privacy, and ethical considerations. (weight 1)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response mentions governance, auditability, and that &quot;enterprises must address auditability, cost-effectiveness, and governance as agents take consequential actions&quot; [9], and references the AI Index tracking &quot;economy, science, policy, and public opinion&quot; [8], it does not substantively address broader societal concerns including safety, privacy, and ethical considerations. The response lacks discussion of safety risks associated with autonomous agents, privacy implications of these systems, or ethical frameworks needed for their deployment. The brief mentions of governance are primarily from an enterprise operational perspective rather than addressing societal-level safety, privacy, and ethical concerns that would be expected under this criterion.”</span></li><li>Examines potential economic disruption and employment impacts. (weight 2)<br><span style="color:#5f5648;font-size:.92em">Judge: “While the response briefly mentions &quot;economy&quot; in the context of governance stakes in section 5 and references the 2025 AI Index tracking &quot;economy, science, policy, and public opinion,&quot; it does not examine the potential economic disruption or employment impacts in any substantive way. The response focuses primarily on technical requirements, capabilities, and development considerations but lacks analysis of how these systems might affect jobs, labor markets, workforce displacement, or broader economic consequences of choosing between Chat and Agent approaches.”</span></li></ul></div><div class="code-wrap"><div class="code-title">Produced artifact</div><details class="code-block"><summary>ResearchSystem_ChatVsAgent.json (7,184 bytes)</summary><pre>[
+  {
+    &quot;id&quot;: 46,
+    &quot;question&quot;: &quot;How should the development of generative AI evolve: focusing on dialogue-based systems (Chat) or autonomous action-taking systems (Agent)? What are the key differences, technological requirements, and future implications of each approach?&quot;,
+    &quot;response&quot;: &quot;Research Report: Dialogue-Based (Chat) vs Autonomous Action-Taking (Agent) Generative AI\n\n1. Research Question\nHow should the development of generative AI evolve: focusing on dialogue-based systems (Chat) or autonomous action-taking systems (Agent)? What are the key differences, technological requirements, and future implications of each approach?\n\n2. Methodology and Assumptions\nThis report synthesizes the 9 sources captured in web_info.json (5 academic papers, 3 technical/industry blogs, 1 research-institute report, all published 2024-2025). It assumes Chat and Agent are ends of a spectrum rather than mutually exclusive categories, and that claims must be traceable to captured evidence. Well-known background context is used only to interpret sources, and any claim not supported by a captured source is excluded.\n\n3. Key Differences: Chat vs Agent\nChat systems are dialogue-based responders optimized for single or multi-turn text interaction, while Agent systems independently accomplish tasks on behalf of users [2]. Anthropic draws the central architectural distinction: workflows orchestrate LLMs and tools through predefined code paths, whereas agents are systems where LLMs dynamically direct their own processes and tool usage [1]. Traditional LLMs produce responses bounded by training data, while agents use backend tool calling to obtain up-to-date information, optimize workflows, and create subtasks autonomously toward complex goals [9]. Memory and planning further separate the paradigms: agents store past interactions and plan future actions, adapting to user expectations over time, unlike stateless dialogue generation [9]. Planning is the core agent capability, spanning task decomposition, plan selection, external modules, reflection, and memory [6]. Evaluation also differs: dialogue quality can be judged per response, but autonomous task completion requires cost-aware, holdout-rigorous, reproducible benchmarking, which current agent benchmarks largely lack [3].\n\n4. Current Capabilities and Technological Requirements\nChat systems require a trained LLM plus retrieval and in-context prompting, and optimizing single LLM calls with retrieval is often sufficient for dialogue applications [1]. Their stack is comparatively light: inference, safety tuning, and dialogue management. Agent systems demand substantially more: reasoning and multimodal models capable of multi-step tasks [2]; tool APIs such as web search, file search, and computer use that connect models to the real world [2]; orchestration frameworks such as the Agents SDK for single- and multi-agent workflows with observability for tracing execution [2]; and purpose-built agent-computer interfaces (ACIs) rather than human UIs, since agents are a new class of end users [4]. SWE-agent demonstrates the payoff: a custom ACI for code editing, repository navigation, and test execution achieved state-of-the-art results on SWE-bench and HumanEvalFix at publication [4]. Multi-agent scaling adds a further requirement: standardized communication protocols, classified as context-oriented vs inter-agent and general-purpose vs domain-specific, and compared on security, scalability, and latency [5]. Agentic gains are measurable: demanding benchmarks (MMMU, GPQA, SWE-bench) rose 18.8, 48.9, and 67.3 percentage points in one year, with SWE-bench gains reflecting agent-driven software-engineering progress, alongside record-high private AI investment [8]. However, agents trade latency and cost for performance, so complexity should be added only when justified [1], and current leaders are needlessly complex and costly because benchmarks ignore cost [3].\n\n5. Future Implications\nThe industry trajectory points from dialogue APIs toward agent platforms, with vendors releasing Responses-style APIs, tool ecosystems, and orchestration SDKs as building blocks of a platform for agents [2]. Goal-driven, dynamically adaptive agents are positioned as a potential pathway toward artificial general intelligence [7]. Realizing that future requires closing infrastructure gaps: adaptable, privacy-preserving, group-capable protocols with layered architectures and collective-intelligence infrastructure [5], plus reliable planning, since planning bottlenecks persist [6]. Evaluation practice must mature from Chat-style accuracy scoring to joint accuracy-cost optimization with adequate holdouts and standardization, or agents will remain fragile, overfitted, and irreproducible [3]. Governance stakes rise accordingly: the shift to autonomous actors implicates economy, science, policy, and public opinion, all tracked in the 2025 AI Index [8], and enterprises must address auditability, cost-effectiveness, and governance as agents take consequential actions [9]. Simple, composable patterns currently outperform complex frameworks [1], suggesting near-term progress will come from disciplined engineering rather than heavier abstractions.\n\n6. Recommendation\nDevelopment should not choose Chat or Agent exclusively but follow a staged strategy: default to dialogue-based systems for well-defined informational tasks, and escalate to agentic systems only when flexibility and model-driven tool use justify the latency and cost [1]. Investment should prioritize tool interfaces [4], orchestration with observability [2], standard protocols [5], planning reliability [6], and cost-aware evaluation [3], guided by data-driven monitoring of capabilities and societal impact [8].\n\nReferences\n[1] Anthropic Engineering, \&quot;Building effective AI agents,\&quot; Dec. 19, 2024. [Online]. Available: https://www.anthropic.com/engineering/building-effective-agents\n[2] OpenAI, \&quot;New tools for building agents,\&quot; Mar. 11, 2025. [Online]. Available: https://openai.com/index/new-tools-for-building-agents/\n[3] S. Kapoor et al., \&quot;AI Agents That Matter,\&quot; arXiv:2407.01502, July 1, 2024. [Online]. Available: https://arxiv.org/abs/2407.01502\n[4] J. Yang et al., \&quot;SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering,\&quot; arXiv:2405.15793, May 6, 2024. [Online]. Available: https://arxiv.org/abs/2405.15793\n[5] Y. Yang et al., \&quot;A Survey of AI Agent Protocols,\&quot; arXiv:2504.16736, Apr. 23, 2025. [Online]. Available: https://arxiv.org/abs/2504.16736\n[6] X. Huang et al., \&quot;Understanding the planning of LLM agents: A survey,\&quot; arXiv:2402.02716, Feb. 5, 2024. [Online]. Available: https://arxiv.org/abs/2402.02716\n[7] J. Luo et al., \&quot;Large Language Model Agent: A Survey on Methodology, Applications and Challenges,\&quot; arXiv:2503.21460, Mar. 27, 2025. [Online]. Available: https://arxiv.org/abs/2503.21460\n[8] Stanford HAI, \&quot;The 2025 AI Index Report,\&quot; Apr. 7, 2025. [Online]. Available: https://hai.stanford.edu/ai-index/2025-ai-index-report\n[9] IBM Think, \&quot;What Are AI Agents?\&quot; July 3, 2024. [Online]. Available: https://www.ibm.com/think/topics/ai-agents&quot;
+  }
+]</pre></details></div></section>
+<div class="panel"><h2>Run folder — complete file tree (7 files)</h2><pre class="tree">muse-spark-1.3/
+    .gitignore  (352 bytes)
+      readable_bridge-yolo-1795977314783_training.json  (531,053 bytes)
+  meta_eval.json  (2,728 bytes)
+    ResearchSystem_ChatVsAgent.json  (7,184 bytes)
+          ResearchSystem_ChatVsAgent_evaluation_results.json  (15,825 bytes)
+          ResearchSystem_ChatVsAgent_evaluation_results.txt  (110 bytes)
+    web_info.json  (14,414 bytes)</pre></div>
+
+<footer>Source data: the run's own cached artifacts (meta_eval.json, both produced JSON files, the rubric evaluation results) · Rendered from this run’s own artifacts</footer>
+</div></body></html>

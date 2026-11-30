@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive USA Map</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button id="render-map" type="button">Render Map</button>
+<div id="map-container">
+<svg viewBox="0 0 900 560" width="900" height="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="USA Map">
+<rect x="0" y="0" width="900" height="560" fill="#e8eef6" />
+<rect class="state" data-state="WA" x="80" y="60" width="110" height="80" fill="#3b82f6" />
+<rect class="state" data-state="OR" x="80" y="150" width="110" height="80" fill="#3b82f6" />
+<rect class="state" data-state="CA" x="60" y="240" width="110" height="180" fill="#2563eb" />
+<rect class="state" data-state="NV" x="200" y="200" width="90" height="120" fill="#60a5fa" />
+<rect class="state" data-state="AZ" x="200" y="330" width="90" height="100" fill="#60a5fa" />
+<rect class="state" data-state="TX" x="320" y="330" width="180" height="140" fill="#f59e0b" />
+<rect class="state" data-state="IL" x="550" y="200" width="70" height="90" fill="#f59e0b" />
+<rect class="state" data-state="OH" x="600" y="210" width="80" height="60" fill="#f59e0b" />
+<rect class="state" data-state="GA" x="620" y="300" width="90" height="70" fill="#ef4444" />
+<rect class="state" data-state="FL" x="620" y="380" width="140" height="80" fill="#ef4444" />
+<rect class="state" data-state="NY" x="700" y="120" width="120" height="70" fill="#10b981" />
+<rect class="state" data-state="PA" x="680" y="200" width="110" height="60" fill="#10b981" />
+<text x="135" y="105" font-size="16" fill="#fff" text-anchor="middle" pointer-events="none">WA</text>
+<text x="135" y="195" font-size="16" fill="#fff" text-anchor="middle" pointer-events="none">OR</text>
+<text x="115" y="335" font-size="18" fill="#fff" text-anchor="middle" pointer-events="none">CA</text>
+<text x="245" y="265" font-size="14" fill="#fff" text-anchor="middle" pointer-events="none">NV</text>
+<text x="245" y="385" font-size="14" fill="#fff" text-anchor="middle" pointer-events="none">AZ</text>
+<text x="410" y="405" font-size="18" fill="#fff" text-anchor="middle" pointer-events="none">TX</text>
+<text x="585" y="250" font-size="12" fill="#fff" text-anchor="middle" pointer-events="none">IL</text>
+<text x="640" y="245" font-size="12" fill="#fff" text-anchor="middle" pointer-events="none">OH</text>
+<text x="665" y="340" font-size="12" fill="#fff" text-anchor="middle" pointer-events="none">GA</text>
+<text x="690" y="425" font-size="14" fill="#fff" text-anchor="middle" pointer-events="none">FL</text>
+<text x="760" y="160" font-size="16" fill="#fff" text-anchor="middle" pointer-events="none">NY</text>
+<text x="735" y="235" font-size="12" fill="#fff" text-anchor="middle" pointer-events="none">PA</text>
+</svg>
+<div id="active-indicator"></div>
+</div>
+<div id="legend">
+<span class="legend-item"><span class="swatch swatch-west"></span>West (CA, OR, WA)</span>
+<span class="legend-item"><span class="swatch swatch-central"></span>Central / South (TX, IL, OH)</span>
+<span class="legend-item"><span class="swatch swatch-east"></span>East (NY, PA, FL, GA)</span>
+<span class="legend-item"><span class="pin-dot"></span>Pins: locations of interest</span>
+</div>
+<div id="status-bar">No state selected</div>
+<script src="app.js"></script>
+</body>
+</html>

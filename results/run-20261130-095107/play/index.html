@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gomoku - Start Match</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button id="start-btn">Start Match</button>
+<button id="toggle-diagnostics">Diagnostics</button>
+<div id="board" aria-label="Gomoku board"></div>
+<div id="legend" aria-label="Stone legend"></div>
+<div id="status-bar">Black to move</div>
+<div id="controls">
+<button data-action="undo">Undo</button>
+<button data-action="redo">Redo</button>
+<button data-action="replay">Replay</button>
+</div>
+<div id="persistence">
+<button id="save-game">Save Game</button>
+<button id="load-game">Load Game</button>
+<button id="reset-match">Reset Match</button>
+<textarea id="state-json" readonly placeholder="Saved state JSON"></textarea>
+</div>
+<div id="scoreboard"><span class="black-wins">Black: 0</span><span class="white-wins">White: 0</span><span class="draws">Draws: 0</span></div>
+<aside id="diagnostics" aria-label="Diagnostics">
+<h2>Diagnostics</h2>
+<div class="diag-stats">Depth: <span id="diag-depth">0</span> | Moves: <span id="diag-moves">0</span> | Elapsed: <span id="diag-elapsed">0</span>ms</div>
+<table>
+<thead><tr><th>Metric</th><th>Value</th></tr></thead>
+<tbody id="diagnostics-body">
+<tr><td>depth</td><td id="diag-depth-v">0</td></tr>
+<tr><td>moves</td><td id="diag-moves-v">0</td></tr>
+<tr><td>elapsedMs</td><td id="diag-elapsed-v">0</td></tr>
+<tr><td>nodes</td><td id="diag-nodes-v">225</td></tr>
+</tbody>
+</table>
+<ul id="diagnostics-list"><li>No data</li></ul>
+<div class="scenario-controls">
+<button data-scenario="0">Preview 0</button>
+<button data-scenario="1">Preview 1</button>
+<button id="play-scenario-0">Play 0</button>
+<button id="play-scenario-1">Play 1</button>
+</div>
+</aside>
+<div id="winner-banner" hidden></div>
+<script src="app.js"></script>
+<script>
+(function(){
+function boot(){ if(window.app && window.app.initializeBoard) window.app.initializeBoard(); }
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', boot); window.addEventListener('load', boot); } else { boot(); }
+})();
+</script>
+</body>
+</html>

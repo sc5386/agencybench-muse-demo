@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AgencyBench × Muse Wonder — Live Demo</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#0f1115;color:#e8eaf0}
+ header{padding:18px 24px;border-bottom:1px solid #262b36}
+ h1{font-size:20px;margin:0} .sub{color:#9aa3b2;font-size:13px;margin-top:4px}
+ main{display:grid;grid-template-columns:340px 1fr 1fr;gap:14px;padding:14px}
+ .card{background:#171b23;border:1px solid #262b36;border-radius:12px;padding:14px}
+ label{display:block;font-size:12px;color:#9aa3b2;margin:10px 0 4px}
+ input,select{width:100%;box-sizing:border-box;background:#0f1115;color:#e8eaf0;border:1px solid #333a48;border-radius:8px;padding:8px}
+ button{margin-top:14px;width:100%;padding:10px;border:0;border-radius:8px;background:#4f7cff;color:#fff;font-weight:600;cursor:pointer}
+ button:disabled{opacity:.5}
+ #log{height:430px;overflow:auto;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap}
+ .tool{color:#7ee0a3}.model{color:#bcd0ff}.error{color:#ff8a8a}.score{color:#ffd76a;font-weight:700}.usage{color:#8a93a5}.result{color:#c9d1e0}.info{color:#e8eaf0}
+ iframe{width:100%;height:430px;border:0;background:#fff;border-radius:8px}
+ #score{font-size:28px;font-weight:800}
+ .chk{font-size:13px;margin:3px 0}.pass{color:#7ee0a3}.fail{color:#ff8a8a}
+ .row{display:flex;gap:8px;align-items:center}.row input{width:auto}
+</style></head><body>
+<header><h1>AgencyBench × Muse Wonder — Live Demo</h1>
+<div class="sub">An AgencyBench-style harness (workspace · tools · rubric eval) driving Muse Wonder via the Meta Model API. The API key stays in this app's memory only — never saved, never logged.</div></header>
+<main>
+ <section class="card">
+  <label>Meta Model API key</label>
+  <input id="key" type="password" placeholder="sk-… (or tick Mock mode)" autocomplete="off">
+  <label>Base URL</label><input id="base" value="https://api.meta.ai/v1">
+  <label>Model</label><input id="model" value="muse-wonder-1.0">
+  <label>Scenario (Task 1 only, for a live-length run)</label>
+  <select id="scenario">
+    <option value="tictactoe">Game scenario4 · Tic-Tac-Toe · Task 1</option>
+    <option value="gomoku">Game scenario1 · Gomoku · Task 1</option>
+  </select>
+  <label>Max turns</label><input id="turns" type="number" value="25" min="1" max="60">
+  <label class="row"><input id="mock" type="checkbox"> Mock mode — rehearse the whole loop offline, $0 spend</label>
+  <button id="run">▶ Run agent</button>
+  <div id="scorebox" style="margin-top:16px;display:none">
+    <div id="score"></div><div id="checks"></div>
+  </div>
+ </section>
+ <section class="card"><b>Live harness log</b><div id="log"></div></section>
+ <section class="card"><b>Deliverable preview</b><iframe id="preview" title="deliverable"></iframe></section>
+</main>
+<script>
+let since=0, runId=null, timer=null;
+const logEl=document.getElementById('log');
+function line(kind,text){const d=document.createElement('div');d.className=kind;d.textContent=text;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight;}
+async function poll(){
+  const r=await fetch(`/api/events/${runId}?since=${since}`); const j=await r.json();
+  j.events.forEach(e=>{line(e.kind,e.text);since++;});
+  if(j.done){clearInterval(timer);document.getElementById('run').disabled=false;
+    const res=j.result; if(res){document.getElementById('scorebox').style.display='block';
+      document.getElementById('score').textContent=res.score+' / 10';
+      document.getElementById('checks').innerHTML=res.checks.map(c=>`<div class="chk ${c.pass?'pass':'fail'}">${c.pass?'✓':'✗'} ${c.rubric}</div>`).join('');
+      document.getElementById('preview').src=`/api/preview/${runId}/index.html`;}}
+}
+document.getElementById('run').onclick=async()=>{
+  logEl.innerHTML='';since=0;document.getElementById('scorebox').style.display='none';
+  const btn=document.getElementById('run');btn.disabled=true;
+  const body={api_key:document.getElementById('key').value,base_url:document.getElementById('base').value,
+    model:document.getElementById('model').value,scenario:document.getElementById('scenario').value,
+    max_turns:document.getElementById('turns').value,mock:document.getElementById('mock').checked};
+  const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json(); if(j.error){line('error',j.error);btn.disabled=false;return;}
+  runId=j.run_id; timer=setInterval(poll,700);
+};
+</script></body></html>

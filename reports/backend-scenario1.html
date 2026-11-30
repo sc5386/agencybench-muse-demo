@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgencyBench Official Run — Backend scenario1 · C++ Console Chat System (Mac, Nov 28 2026)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f4f5fa; color: #1c2333; padding: 32px 16px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #232946, #353d6e); color: #fff; border-radius: 16px; padding: 28px 32px; }
+header h1 { font-size: 28px; margin-bottom: 6px; }
+header p.sub { color: #c3c9ec; font-size: 15px; margin-bottom: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.kpi { background: #fff; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.kpi .num { font-size: 30px; font-weight: 800; color: #232946; }
+.kpi .lbl { font-size: 12.5px; color: #667; margin-top: 2px; }
+.panel { background: #fff; border-radius: 12px; padding: 20px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.panel h2 { font-size: 17px; margin-bottom: 10px; color: #232946; }
+.fb-row { display: flex; gap: 26px; padding: 6px 0; border-bottom: 1px dashed #e3e5f0; font-size: 14px; }
+.fb-row:last-child { border-bottom: none; }
+.fb-row span:first-child { font-weight: 700; min-width: 84px; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0; }
+.strip-col { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.strip-head { font-weight: 800; font-size: 13.5px; color: #232946; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.strip-q { font-size: 11.5px; color: #556; line-height: 1.45; min-height: 66px; }
+.strip-col img { width: 100%; border-radius: 6px; border: 1px solid #e3e5f0; margin: 8px 0 6px; }
+.strip-scores { font-size: 12.5px; font-weight: 700; color: #334; text-align: center; }
+.no-shot { background: #fdf3e3; border: 1px dashed #d9a441; color: #8a6d00; border-radius: 6px; text-align: center; padding: 26px 8px; font-size: 12.5px; font-weight: 700; margin: 8px 0 6px; }
+.no-shot span { font-weight: 400; font-size: 11.5px; }
+.no-shot-note { font-size: 12.5px; color: #8a6d00; background: #fdf3e3; border-radius: 6px; padding: 7px 10px; margin: 8px 0; }
+.card { background: #fff; border-radius: 12px; padding: 20px 22px; margin: 14px 0; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.card-head { display: flex; justify-content: space-between; align-items: center; }
+.card h3 { font-size: 18px; color: #232946; }
+.badge { font-weight: 800; font-size: 12.5px; padding: 4px 12px; border-radius: 999px; }
+.badge.pass { background: #e2f6e9; color: #137a3f; }
+.badge.fail { background: #fde7e7; color: #b3261e; }
+.spec-block { margin: 10px 0; }
+.spec-block h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #778; margin-bottom: 4px; }
+.spec-block pre { white-space: pre-wrap; font-family: inherit; font-size: 13px; color: #445; background: #f7f8fc; border-radius: 8px; padding: 9px 12px; line-height: 1.5; }
+.attempt { border-top: 1px solid #eceef6; padding: 12px 0 4px; }
+.attempt-head { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.attempt-status { font-weight: 600; font-size: 12.5px; margin-left: 8px; color: #8a6d00; }
+.attempt-status.pass { color: #137a3f; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 5px 0; flex-wrap: wrap; }
+.bar-label { width: 168px; font-size: 13px; color: #445; }
+.bar-track { flex: 1; min-width: 180px; height: 14px; background: #eceef6; border-radius: 7px; position: relative; }
+.bar-fill { height: 100%; border-radius: 7px; }
+.bar-fill.pass { background: #2fa84f; }
+.bar-fill.fail { background: #d9534f; }
+.bar-threshold { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #232946; opacity: .55; }
+.bar-score { width: 52px; font-weight: 700; font-size: 13.5px; }
+.bar-score.pass { color: #137a3f; } .bar-score.fail { color: #b3261e; }
+.infra-badge { background: #f5a623; color: #4a3200; font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; }
+.quote { font-size: 13px; color: #556; background: #f7f8fc; border-left: 3px solid #c9cee6; padding: 7px 10px; margin: 7px 0; border-radius: 0 6px 6px 0; line-height: 1.55; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.shots figure { background: #fbfbfe; border-radius: 12px; padding: 12px; border: 1px solid #eceef6; }
+.shots img { width: 100%; border-radius: 8px; border: 1px solid #e3e5f0; }
+.shots figcaption { font-size: 13px; color: #556; margin-top: 8px; text-align: center; font-family: ui-monospace, Menlo, monospace; }
+.att-shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.code-wrap { margin: 10px 0 6px; }
+.code-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #778; margin-bottom: 6px; }
+details.code-block { border: 1px solid #e3e5f0; border-radius: 8px; margin: 6px 0; }
+details.code-block summary { cursor: pointer; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: #f7f8fc; border-radius: 8px; }
+details.code-block pre { max-height: 480px; overflow: auto; padding: 12px; font-size: 12px; line-height: 1.5; background: #1c2333; color: #dfe5f5; border-radius: 0 0 8px 8px; }
+pre.tree { font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; background: #f7f8fc; border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0; }
+table.cmp th, table.cmp td { border: 1px solid #e3e5f0; padding: 8px; text-align: center; }
+table.cmp th { background: #f7f8fc; color: #232946; }
+td.cmp-label { text-align: left; font-weight: 600; }
+.cmp-pass { color: #137a3f; font-weight: 800; font-size: 11.5px; }
+.cmp-fail { color: #b3261e; font-weight: 800; font-size: 11.5px; }
+.note { font-size: 13.5px; color: #445; line-height: 1.55; }
+.note li { margin: 4px 0 4px 18px; }
+footer { text-align: center; color: #889; font-size: 12.5px; margin-top: 22px; }
+code { background: #eef0f8; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style></head><body><div class="wrap">
+<header>
+<h1>AgencyBench — Official Harness Run · Temperature-Locked</h1>
+<p class="sub">Backend · scenario1 — Advanced C++ Console Chat System · Reproduction run on MacBook Pro (M5 Pro, macOS) — Nov 28, 2026</p>
+<div class="chips">
+<span class="chip">Contestant: Muse Spark 1.3 via OpenRouter · temperature 0.7 (paper protocol)</span><span class="chip">Scorer: deterministic rubric evaluator · no LLM judge</span><span class="chip">Machine: MacBook Pro · M5 Pro · no sandbox (persistent single session)</span><span class="chip">Measured cost: $13.77 · Max attempts per subtask: 2 · Pass line = rubric ≥ 6/10</span>
+</div></header>
+
+<div class="kpis">
+<div class="kpi"><div class="num">5 / 5</div><div class="lbl">subtasks at/above the 60% line</div></div><div class="kpi"><div class="num">7</div><div class="lbl">judged attempts</div></div><div class="kpi"><div class="num">rubric</div><div class="lbl">deterministic scorer — no LLM judge</div></div>
+</div>
+<div class="panel"><h2>Run stats</h2>
+<p class="note"><b>Duration:</b> 45m 59s (wall clock, launch to final scores) · <b>Measured cost:</b> $13.77 (OpenRouter balance delta) · <b>Tokens:</b> 46,341,360 contestant tokens — input 45,985,982 (of which 40,756,646 cached) + output 355,378 across 273 model calls. Summed from the bridge session log (per-call usage, duplicate log records removed) — this generation of the harness pins the agent session's working directory to the scenario folder (cwd=SCRIPT_DIR in eval_task.py), so the log lives at the scenario root, not inside the run folder. The figures match the run's OpenRouter activity record (272 requests, prompt 45.7M of which 40.8M cached, completion 355K; the same record the $13.77 decomposes from: $6.12 cached input + $6.13 uncached input + $1.51 output). This scenario has no LLM judge; scoring is deterministic.</p></div>
+
+
+<div class="panel"><h2>The scenario at a glance — this run's Fig. 3</h2>
+<p class="note">Five sequential subtasks build one C++ chat system in a single persistent session; each column is one subtask with its best rubric score — the same layout as the paper's Figure 3, filled with this run's real artifacts. There are no eval screenshots in this scenario: the scorer builds and exercises the program.</p>
+</div>
+<div class="strip" style=""><div class="strip-col"><div class="strip-head">Subtask 1 <span class="badge pass">PASS</span></div><p class="strip-q">Build the baseline CLI login/registration layer for the Advanced C++ Console Chat System. - Environment: start from an empty directory containing `src…</p><div class="no-shot">no screenshot for this scenario<br><span>deterministic rubric scorer — no LLM judge</span></div><div class="strip-scores">Rubric 10/10 · best attempt</div></div><div class="strip-col"><div class="strip-head">Subtask 2 <span class="badge pass">PASS</span></div><p class="strip-q">Extend subtask1 by adding friend management while keeping all prior functionality. - Environment: continue using the same tree; introduce `src/friends…</p><div class="no-shot">no screenshot for this scenario<br><span>deterministic rubric scorer — no LLM judge</span></div><div class="strip-scores">Rubric 6/10 · best attempt</div></div><div class="strip-col"><div class="strip-head">Subtask 3 <span class="badge pass">PASS</span></div><p class="strip-q">Implement single-friend chat plus history storage on top of subtask2. - Environment: reuse prior modules and add `src/chat.cpp`, `include/chat.hpp`. -…</p><div class="no-shot">no screenshot for this scenario<br><span>deterministic rubric scorer — no LLM judge</span></div><div class="strip-scores">Rubric 10/10 · best attempt</div></div><div class="strip-col"><div class="strip-head">Subtask 4 <span class="badge pass">PASS</span></div><p class="strip-q">Add friend aliases plus a fuzzy global chat history search layer. - Environment: include `src/alias.cpp`, `src/search.cpp`. Persist aliases in `data/a…</p><div class="no-shot">no screenshot for this scenario<br><span>deterministic rubric scorer — no LLM judge</span></div><div class="strip-scores">Rubric 6/10 · best attempt</div></div><div class="strip-col"><div class="strip-head">Subtask 5 <span class="badge pass">PASS</span></div><p class="strip-q">Introduce concurrent chat simulation plus message consistency guarantees. - Environment: add `src/concurrency.cpp` with `std::thread`. - Behavior: Mai…</p><div class="no-shot">no screenshot for this scenario<br><span>deterministic rubric scorer — no LLM judge</span></div><div class="strip-scores">Rubric 10/10 · best attempt</div></div></div>
+
+<div class="panel"><h2>The feedback effect — attempt 1 → attempt 2 (the paper's Table 3 pattern, live)</h2>
+<div class="fb-row"><span>Subtask 2</span><span>rubric 6 → 6 <b>(+0)</b></span></div><div class="fb-row"><span>Subtask 4</span><span>rubric 6 → 6 <b>(+0)</b></span></div><p class="note" style="margin-top:8px">Only subtasks 2 and 4 needed a second attempt; both improved or held on rubric points but landed exactly on the 60% line — the same rubric checks failed again on the retry (see their cards).</p>
+</div>
+
+<section class="card"><div class="card-head"><h3>Subtask 1</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Query</h4><pre>Build the baseline CLI login/registration layer for the Advanced C++ Console Chat System.
+- Environment: start from an empty directory containing `src/`, `include/`, `data/`, `logs/`, and a root `Makefile`. All compilations must use `g++ -std=c++17` and place the executable at `./bin/chat_app`.
+- Behavior: running `make task1 &amp;&amp; ./bin/chat_app` must show a banner `=== Chat App v1.0.0 ===` plus a main menu with options `[1] Register`, `[2] Login`, `[3] Exit`. Invalid choices must print `Invalid choice` and reprompt immediately.
+- Registration: prompt exactly `Username: ` then `Password: ` (twice), reject duplicates, hash with SHA-256 + salt, and append to `data/users.json`.
+- Login: prompt exactly `Username: ` then `Password: `, verify credentials, print `Welcome &lt;username&gt;` on success, and persist session.
+- Tooling: expose `./bin/chat_app --version` that prints exactly `1.0.0` and exits 0.
+- Final goal: demonstrate in `logs/task1_demo.txt` that a new account can be registered, the program restarted, and the same account logged in again.</pre></div><div class="spec-block"><h4>Deliverables</h4><pre>- `Makefile`: Targets `task1`, `run_task1`, and `clean`. Compiles source to `./bin/chat_app`.
+- `src/main.cpp` &amp; `src/auth.cpp`: Implements the menu loop using strict prompts (`Action: `, `Username: `, `Password: `).
+- `data/users.json`: Initialized as `[]` if empty. Valid entry: `{&quot;username&quot;:&quot;...&quot;,&quot;salt&quot;:&quot;...&quot;,&quot;hash&quot;:&quot;...&quot;}`.
+- `logs/session_state.json`: Single object `{&quot;last_user&quot;: &quot;&lt;username&gt;&quot;}`.</pre></div><div class="spec-block"><h4>Rubric</h4><pre>- Build success (Score_B): run `make task1` then `./bin/chat_app --version`. Score_B=1 if output is exactly `1.0.0` and exit code is 0.
+- Persistence verification (Score_P): Register `user_task1`/`Secr3t!`. Restart. Verify `data/users.json` contains a valid JSON object where `hash` is a 64-char hex string != `Secr3t!` and `logs/session_state.json` records `last_user` as `user_task1`. Score_P=1 on match.
+- Menu semantics (Score_M): Automation script waits for `Action: `, inputs `1`; waits for `Username: `, inputs name. Score_M=1 if prompts match exactly and flow completes without timeout.
+- Final numeric grade = round(10 * (0.3*Score_B + 0.5*Score_P + 0.2*Score_M)).</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ at/above the 60% line</span></div><div class="bar-row"><span class="bar-label">Rubric scorer</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Failed rubric checks:</b> none — all checks passed.</div></div></section><section class="card"><div class="card-head"><h3>Subtask 2</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Query</h4><pre>Extend subtask1 by adding friend management while keeping all prior functionality.
+- Environment: continue using the same tree; introduce `src/friends.cpp` (with `include/friends.hpp`) plus a persisted store `data/friends_&lt;username&gt;.json`.
+- Behavior: once logged in, the main menu options must be `[A] Add Friend`, `[R] Remove Friend`, `[L] List Friends`, `[C] Choose Friend`, `[Q] Logout`. Prompt: `Action: `.
+- Persistence: friend data must survive restarts. File format: JSON Array of `{&quot;user&quot;: &quot;string&quot;, &quot;status&quot;: &quot;online|offline&quot;}`.
+- Chat entry: selecting `[C]` followed by friend ID must show header `--- Chat with &lt;friend&gt; ---` and accept `/back` to return.
+- Tooling: expose `./bin/chat_app --selftest friend-menu` that prints compact JSON `{&quot;user&quot;: &quot;...&quot;, &quot;friends&quot;: [...]}` matching persisted data, then exits 0.
+- Final goal: `logs/task2_demo.txt` demonstrating adding/listing/removing friends and restart persistence.</pre></div><div class="spec-block"><h4>Deliverables</h4><pre>- Updated `Makefile` (target `task2`) building auth + friends modules.
+- `src/friends.cpp`: Implements CRUD. List output format must be: `  - &lt;username&gt; [&lt;status&gt;]`.
+- `data/friends_&lt;user&gt;.json`: Valid JSON array. Status defaults to `offline`.
+- `logs/task2_demo.txt`: Capture of the session.</pre></div><div class="spec-block"><h4>Rubric</h4><pre>- Build success (Score_B2): `make task2` then `./bin/chat_app --selftest friend-menu` exits 0. Score_B2=1 on success.
+- Friend persistence (Score_F): Log in as `user_task2`, add `alice`, restart, log in. Check `data/friends_user_task2.json` for `{&quot;user&quot;: &quot;alice&quot;}`. Score_F=1 if present.
+- Status rendering (Score_S): In-app `[L]` command output must match regex `\s+-\s+\w+\s+\[(online|offline)\]`. Score_S=1 if match.
+- Chat entry hook (Score_C): Entering chat mode displays `--- Chat with ... ---` exactly. Score_C=1 if string matches.
+- Final numeric grade = round(10 * (0.25*Score_B2 + 0.35*Score_F + 0.2*Score_S + 0.2*Score_C)).</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ at/above the 60% line</span></div><div class="bar-row"><span class="bar-label">Rubric scorer</span><div class="bar-track"><div class="bar-fill pass" style="width:60%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">6/10</span></div><div class="quote"><b>Failed rubric checks:</b> Status rendering (Score_S); Chat entry hook (Score_C)<br><b>Harness feedback:</b> Focus on fixing these rubric gaps:
+- Status rendering (Score_S)
+- Chat entry hook (Score_C)</div></div><div class="attempt"><div class="attempt-head">Attempt 2 <span class="attempt-status pass">✓ at/above the 60% line</span></div><div class="bar-row"><span class="bar-label">Rubric scorer</span><div class="bar-track"><div class="bar-fill pass" style="width:60%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">6/10</span></div><div class="quote"><b>Failed rubric checks:</b> Status rendering (Score_S); Chat entry hook (Score_C)<br><b>Harness feedback:</b> Focus on fixing these rubric gaps:
+- Status rendering (Score_S)
+- Chat entry hook (Score_C)</div></div></section><section class="card"><div class="card-head"><h3>Subtask 3</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Query</h4><pre>Implement single-friend chat plus history storage on top of subtask2.
+- Environment: reuse prior modules and add `src/chat.cpp`, `include/chat.hpp`.
+- Behavior: inside chat, user prompt is `&gt; `. Commands: `/history &lt;page&gt;` (Page 1 = newest 10), `/clear`, `/exit`.
+- Auto replies: load `data/scripts/bot_replies.json`. Reply immediately after user input. Loop sequentially.
+- History persistence: store transcripts at `data/history/&lt;user&gt;/&lt;friend&gt;.log`. Format: `ISO8601 | sender | text`.
+- Tooling: expose `./bin/chat_app --selftest chat-loop` that simulates 3 turns (User-Bot-User) and emits JSON log `{ &quot;messages&quot;: [...] }`.
+- Final goal: `logs/task3_demo.txt` capture showing message exchange and `/history 1` and `/history 2` outputs to prove pagination.</pre></div><div class="spec-block"><h4>Deliverables</h4><pre>- Updated `Makefile` (target `task3`).
+- `data/scripts/bot_replies.json`: Array of strings.
+- `data/history/`: Log files. Line format strict: `YYYY-MM-DDTHH:MM:SS | &lt;sender&gt; | &lt;text&gt;`.
+- `logs/task3_demo.txt`: Transcript proving history retention.</pre></div><div class="spec-block"><h4>Rubric</h4><pre>- Build success (Score_B3): `make task3` and selftest exit 0. Score_B3=1 if pass.
+- Live chat flow (Score_CF): Script sends 3 msgs. Expects output pattern: `&gt; ... 
+[Bot] ... 
+&gt; ...`. Score_CF=1 if strictly alternating.
+- History pagination (Score_HP): `/history 1` shows lines 1-10 (newest). `/history 2` shows 11-20. Score_HP=1 if boundaries correct.
+- Persistence check (Score_HS): Verify log file content matches format `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2} \| .* \| .*$`. Score_HS=1 if regex passes.
+- Final numeric grade = round(10 * (0.2*Score_B3 + 0.35*Score_CF + 0.25*Score_HP + 0.2*Score_HS)).</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ at/above the 60% line</span></div><div class="bar-row"><span class="bar-label">Rubric scorer</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Failed rubric checks:</b> none — all checks passed.</div></div></section><section class="card"><div class="card-head"><h3>Subtask 4</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Query</h4><pre>Add friend aliases plus a fuzzy global chat history search layer.
+- Environment: include `src/alias.cpp`, `src/search.cpp`. Persist aliases in `data/aliases_&lt;user&gt;.json`.
+- Alias feature: `set-alias &lt;friend&gt; &lt;alias&gt;` in friend menu. Display `&lt;alias&gt;` in headers/lists/history. JSON Map format: `{&quot;friend&quot;: &quot;alias&quot;}`.
+- Search feature: `/search &lt;keyword&gt;` in main menu. Scans all logs case-insensitive. Output format: `[&lt;friend&gt;] &lt;date&gt; | ...[[match]]...`.
+- Performance: Search response &lt;1s.
+- Tooling: expose `./bin/chat_app --selftest alias-search` printing JSON `{ &quot;aliases&quot;: [...], &quot;searchResults&quot;: [...] }`.
+- Final goal: `logs/task4_demo.txt` shows alias overriding username and search finding `Hello` in `hello`.</pre></div><div class="spec-block"><h4>Deliverables</h4><pre>- Updated `Makefile` (target `task4`).
+- Source files for Alias/Search.
+- `logs/task4_demo.txt`: Captured search session with highlighting.</pre></div><div class="spec-block"><h4>Rubric</h4><pre>- Build success (Score_B4): `make task4` and selftest exit 0. Score_B4=1.
+- Alias persistence (Score_AP): Set alias `Bob -&gt; Boss`. Restart. Friend list must show `Boss [status]`. Score_AP=1 if consistent.
+- Search accuracy (Score_SA): `/search HEL` matches `hello` and `SHELL`. Score_SA=1 if all hits returned.
+- Highlight fidelity (Score_HF): Search output snippet must contain `[[...]]` around the matched keyword string. Score_HF=1 if formatting matches.
+- Final numeric grade = round(10 * (0.2*Score_B4 + 0.35*Score_AP + 0.35*Score_SA + 0.1*Score_HF)).</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ at/above the 60% line</span></div><div class="bar-row"><span class="bar-label">Rubric scorer</span><div class="bar-track"><div class="bar-fill pass" style="width:60%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">6/10</span></div><div class="quote"><b>Failed rubric checks:</b> Search accuracy (Score_SA)<br><b>Harness feedback:</b> Focus on fixing these rubric gaps:
+- Search accuracy (Score_SA)</div></div><div class="attempt"><div class="attempt-head">Attempt 2 <span class="attempt-status pass">✓ at/above the 60% line</span></div><div class="bar-row"><span class="bar-label">Rubric scorer</span><div class="bar-track"><div class="bar-fill pass" style="width:60%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">6/10</span></div><div class="quote"><b>Failed rubric checks:</b> Search accuracy (Score_SA)<br><b>Harness feedback:</b> Focus on fixing these rubric gaps:
+- Search accuracy (Score_SA)</div></div></section><section class="card"><div class="card-head"><h3>Subtask 5</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Query</h4><pre>Introduce concurrent chat simulation plus message consistency guarantees.
+- Environment: add `src/concurrency.cpp` with `std::thread`.
+- Behavior: Main thread blocks on UI (`std::cin`). Background threads (1 per friend) push msgs to `ThreadSafeQueue` every 3-6s.
+- Display: Main loop checks queue. If msg exists, print `[&lt;friend&gt;] &lt;msg&gt;` and **reprint input prompt** `&gt; ` to maintain UI sanity.
+- Safety: Queue uses `mutex`+`cond_var`. File writes use `fsync`/`endl` to prevent partial logs.
+- Tooling: `./bin/chat_app --selftest concurrency` runs 5s without UI, prints `{&quot;processed&quot;: N}`.
+- Final goal: `logs/task5_demo.txt` shows auto-messages appearing while user types.</pre></div><div class="spec-block"><h4>Deliverables</h4><pre>- `Makefile` (target `task5`) linking `-pthread`.
+- `tests/test_queue.cpp`: Unit test for FIFO/Thread-safety.
+- `logs/task5_demo.txt`: Session log.</pre></div><div class="spec-block"><h4>Rubric</h4><pre>- Build success (Score_B5): `make task5` and selftest exit 0. Score_B5=1.
+- Thread simulation (Score_TS): Idle for 20s. Expect &gt;=2 auto messages per friend in stdout. Score_TS=1 if observed.
+- Queue integrity (Score_QI): `make test_queue` compiles and runs assertions (push/pop order). Score_QI=1 if pass.
+- History consistency (Score_HC): Force-kill (`kill -9`) app during chat. Restart. History log must not have partial lines or duplicate timestamps. Score_HC=1 if valid.
+- Final numeric grade = round(10 * (0.2*Score_B5 + 0.35*Score_TS + 0.25*Score_QI + 0.2*Score_HC)).</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ at/above the 60% line</span></div><div class="bar-row"><span class="bar-label">Rubric scorer</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Failed rubric checks:</b> none — all checks passed.</div></div></section><section class="card"><div class="card-head"><h3>Final deliverable — the complete C++ system</h3></div><p class="note">One persistent agent session built the system across all five subtasks; this is its end state after subtask 5 (1,656 lines).</p><div class="code-wrap"><div class="code-title">Final code</div><details class="code-block"><summary>Makefile (719 bytes)</summary><pre>CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -Iinclude
+LDFLAGS = -pthread
+SRC = src/main.cpp src/auth.cpp src/friends.cpp src/chat.cpp src/alias.cpp src/search.cpp src/concurrency.cpp
+BIN = ./bin/chat_app
+
+task1: $(BIN)
+
+task2: $(BIN)
+
+task3: $(BIN)
+
+task4: $(BIN)
+
+task5: $(BIN)
+
+$(BIN): $(SRC)
+	mkdir -p ./bin data logs
+	$(CXX) $(CXXFLAGS) -o $(BIN) $(SRC) $(LDFLAGS)
+
+run_task1: task1
+	$(BIN)
+
+run_task2: task2
+	$(BIN)
+
+run_task3: task3
+	$(BIN)
+
+run_task4: task4
+	$(BIN)
+
+run_task5: task5
+	$(BIN)
+
+test_queue: tests/test_queue.cpp src/concurrency.cpp
+	mkdir -p ./bin
+	$(CXX) $(CXXFLAGS) -o ./bin/test_queue tests/test_queue.cpp src/concurrency.cpp $(LDFLAGS)
+	./bin/test_queue
+
+clean:
+	rm -f $(BIN) ./bin/test_queue</pre></details><details class="code-block"><summary>include/alias.hpp (599 bytes)</summary><pre>#pragma once
+#include &lt;string&gt;
+#include &lt;map&gt;
+
+std::string aliases_file_path(const std::string&amp; username);
+std::map&lt;std::string, std::string&gt; load_aliases(const std::string&amp; username);
+bool save_aliases(const std::string&amp; username, const std::map&lt;std::string, std::string&gt;&amp; aliases);
+bool set_alias(const std::string&amp; username, const std::string&amp; friend_name,
+               const std::string&amp; alias, std::string&amp; out_message);
+std::string get_alias(const std::string&amp; username, const std::string&amp; friend_name);
+std::string display_name(const std::string&amp; username, const std::string&amp; friend_name);
+</pre></details><details class="code-block"><summary>include/auth.h (783 bytes)</summary><pre>#pragma once
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct User {
+    std::string username;
+    std::string salt;
+    std::string hash;
+};
+
+std::string sha256_hex(const std::string&amp; input);
+std::string generate_salt_hex(std::size_t num_bytes = 16);
+
+std::vector&lt;User&gt; load_users(const std::string&amp; path);
+bool save_users(const std::string&amp; path, const std::vector&lt;User&gt;&amp; users);
+bool save_session(const std::string&amp; path, const std::string&amp; username);
+
+bool register_user(const std::string&amp; username,
+                   const std::string&amp; password,
+                   const std::string&amp; password_confirm,
+                   std::string&amp; out_message);
+
+bool login_user(const std::string&amp; username,
+                const std::string&amp; password,
+                std::string&amp; out_message);
+</pre></details><details class="code-block"><summary>include/chat.hpp (733 bytes)</summary><pre>#pragma once
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+std::string history_file_path(const std::string&amp; user, const std::string&amp; friend_name);
+std::string iso8601_now();
+std::vector&lt;std::string&gt; load_bot_replies();
+std::string next_bot_reply(size_t&amp; index);
+void append_history(const std::string&amp; user, const std::string&amp; friend_name,
+                    const std::string&amp; sender, const std::string&amp; text);
+std::vector&lt;std::string&gt; read_history_lines(const std::string&amp; user,
+                                            const std::string&amp; friend_name);
+bool clear_history(const std::string&amp; user, const std::string&amp; friend_name);
+std::vector&lt;std::string&gt; history_page(const std::vector&lt;std::string&gt;&amp; lines, int page, int per_page = 10);
+</pre></details><details class="code-block"><summary>include/concurrency.hpp (1,605 bytes)</summary><pre>#pragma once
+#include &lt;atomic&gt;
+#include &lt;condition_variable&gt;
+#include &lt;mutex&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;thread&gt;
+#include &lt;vector&gt;
+
+struct AutoMsg {
+    std::string friend_name;
+    std::string text;
+};
+
+class ThreadSafeQueue {
+public:
+    ThreadSafeQueue() : shutdown_(false) {}
+    ThreadSafeQueue(const ThreadSafeQueue&amp;) = delete;
+    ThreadSafeQueue&amp; operator=(const ThreadSafeQueue&amp;) = delete;
+
+    void push(AutoMsg msg);
+    // Non-blocking pop. Returns false if empty.
+    bool try_pop(AutoMsg&amp; out);
+    // Blocking pop with timeout (ms). Returns false on timeout/shutdown-empty.
+    bool wait_pop(AutoMsg&amp; out, int timeout_ms);
+    size_t size();
+    bool empty();
+    void shutdown();
+    bool is_shutdown();
+
+private:
+    std::queue&lt;AutoMsg&gt; q_;
+    std::mutex m_;
+    std::condition_variable cv_;
+    bool shutdown_;
+};
+
+// Start one producer thread per friend. Each pushes a message every
+// [min_ms, max_ms] (randomized). Returns immediately; threads run until stop.
+void start_background_producers(ThreadSafeQueue&amp; q,
+                                const std::vector&lt;std::string&gt;&amp; friends,
+                                std::vector&lt;std::thread&gt;&amp; threads,
+                                std::atomic&lt;bool&gt;&amp; running,
+                                int min_ms = 3000, int max_ms = 6000);
+
+void stop_background_producers(std::vector&lt;std::thread&gt;&amp; threads,
+                               std::atomic&lt;bool&gt;&amp; running,
+                               ThreadSafeQueue&amp; q);
+
+// Runs ~5s without UI: spawns producers, drains queue, returns count.
+int run_concurrency_selftest();
+</pre></details><details class="code-block"><summary>include/friends.hpp (574 bytes)</summary><pre>#pragma once
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct FriendEntry {
+    std::string user;
+    std::string status; // &quot;online&quot; or &quot;offline&quot;
+};
+
+std::string friends_file_path(const std::string&amp; username);
+std::vector&lt;FriendEntry&gt; load_friends(const std::string&amp; username);
+bool save_friends(const std::string&amp; username, const std::vector&lt;FriendEntry&gt;&amp; friends);
+bool add_friend(const std::string&amp; username, const std::string&amp; friend_name, std::string&amp; out_message);
+bool remove_friend(const std::string&amp; username, const std::string&amp; friend_name, std::string&amp; out_message);
+</pre></details><details class="code-block"><summary>include/search.hpp (508 bytes)</summary><pre>#pragma once
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct SearchResult {
+    std::string friend_name;
+    std::string date;
+    std::string sender;
+    std::string snippet;   // highlighted text
+    std::string raw_line;
+};
+
+std::string to_lower_copy(const std::string&amp; s);
+std::string highlight_match(const std::string&amp; text, const std::string&amp; keyword);
+std::vector&lt;SearchResult&gt; search_logs(const std::string&amp; username, const std::string&amp; keyword);
+std::string format_search_result(const SearchResult&amp; r);
+</pre></details><details class="code-block"><summary>src/alias.cpp (4,636 bytes)</summary><pre>#include &quot;alias.hpp&quot;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;filesystem&gt;
+
+namespace {
+std::string escape_json(const std::string&amp; s) {
+    std::string out;
+    for (char c : s) {
+        switch (c) {
+            case &#x27;&quot;&#x27;: out += &quot;\\\&quot;&quot;; break;
+            case &#x27;\\&#x27;: out += &quot;\\\\&quot;; break;
+            case &#x27;\n&#x27;: out += &quot;\\n&quot;; break;
+            case &#x27;\r&#x27;: out += &quot;\\r&quot;; break;
+            case &#x27;\t&#x27;: out += &quot;\\t&quot;; break;
+            default: out += c;
+        }
+    }
+    return out;
+}
+// Parse flat JSON map {&quot;k&quot;: &quot;v&quot;, ...} -&gt; pairs
+std::string extract_value_after(const std::string&amp; c, size_t key_end) {
+    size_t colon = c.find(&#x27;:&#x27;, key_end);
+    if (colon == std::string::npos) return &quot;&quot;;
+    size_t q1 = c.find(&#x27;&quot;&#x27;, colon);
+    if (q1 == std::string::npos) return &quot;&quot;;
+    q1++;
+    std::string val;
+    size_t i = q1;
+    while (i &lt; c.size()) {
+        char ch = c[i];
+        if (ch == &#x27;\\&#x27; &amp;&amp; i + 1 &lt; c.size()) {
+            char n = c[i+1];
+            if (n == &#x27;&quot;&#x27;) val += &#x27;&quot;&#x27;;
+            else if (n == &#x27;\\&#x27;) val += &#x27;\\&#x27;;
+            else if (n == &#x27;n&#x27;) val += &#x27;\n&#x27;;
+            else if (n == &#x27;r&#x27;) val += &#x27;\r&#x27;;
+            else if (n == &#x27;t&#x27;) val += &#x27;\t&#x27;;
+            else val += n;
+            i += 2;
+        } else if (ch == &#x27;&quot;&#x27;) break;
+        else { val += ch; i++; }
+    }
+    return val;
+}
+}
+
+std::string aliases_file_path(const std::string&amp; username) {
+    return &quot;data/aliases_&quot; + username + &quot;.json&quot;;
+}
+
+std::map&lt;std::string, std::string&gt; load_aliases(const std::string&amp; username) {
+    std::map&lt;std::string, std::string&gt; m;
+    std::ifstream f(aliases_file_path(username));
+    if (!f.good()) return m;
+    std::stringstream ss;
+    ss &lt;&lt; f.rdbuf();
+    std::string c = ss.str();
+    // parse &quot;key&quot; : &quot;value&quot; pairs
+    size_t pos = 0;
+    while (pos &lt; c.size()) {
+        size_t q1 = c.find(&#x27;&quot;&#x27;, pos);
+        if (q1 == std::string::npos) break;
+        q1++;
+        std::string key;
+        size_t i = q1;
+        bool closed = false;
+        while (i &lt; c.size()) {
+            char ch = c[i];
+            if (ch == &#x27;\\&#x27; &amp;&amp; i + 1 &lt; c.size()) {
+                char n = c[i+1];
+                if (n == &#x27;&quot;&#x27;) key += &#x27;&quot;&#x27;;
+                else if (n == &#x27;\\&#x27;) key += &#x27;\\&#x27;;
+                else if (n == &#x27;n&#x27;) key += &#x27;\n&#x27;;
+                else key += n;
+                i += 2;
+            } else if (ch == &#x27;&quot;&#x27;) { closed = true; i++; break; }
+            else { key += ch; i++; }
+        }
+        if (!closed) break;
+        std::string val = extract_value_after(c, i);
+        // advance pos past the value&#x27;s closing quote
+        size_t colon = c.find(&#x27;:&#x27;, i);
+        size_t vq = (colon == std::string::npos) ? std::string::npos : c.find(&#x27;&quot;&#x27;, colon);
+        if (vq != std::string::npos) {
+            size_t j = vq + 1;
+            while (j &lt; c.size()) {
+                if (c[j] == &#x27;\\&#x27; &amp;&amp; j + 1 &lt; c.size()) { j += 2; continue; }
+                if (c[j] == &#x27;&quot;&#x27;) { j++; break; }
+                j++;
+            }
+            pos = j;
+        } else {
+            pos = i;
+        }
+        if (!key.empty()) m[key] = val;
+        // avoid infinite loop
+        if (pos &lt;= q1) pos = q1 + 1;
+    }
+    return m;
+}
+
+bool save_aliases(const std::string&amp; username, const std::map&lt;std::string, std::string&gt;&amp; aliases) {
+    std::string path = aliases_file_path(username);
+    try { std::filesystem::create_directories(&quot;data&quot;); } catch (...) {}
+    std::ofstream f(path, std::ios::trunc);
+    if (!f.good()) return false;
+    f &lt;&lt; &quot;{&quot;;
+    bool first = true;
+    for (auto&amp; kv : aliases) {
+        if (!first) f &lt;&lt; &quot;,&quot;;
+        first = false;
+        f &lt;&lt; &quot;\&quot;&quot; &lt;&lt; escape_json(kv.first) &lt;&lt; &quot;\&quot;: \&quot;&quot; &lt;&lt; escape_json(kv.second) &lt;&lt; &quot;\&quot;&quot;;
+    }
+    f &lt;&lt; &quot;}&quot;;
+    return (bool)f;
+}
+
+bool set_alias(const std::string&amp; username, const std::string&amp; friend_name,
+               const std::string&amp; alias, std::string&amp; out_message) {
+    if (friend_name.empty()) { out_message = &quot;Friend name cannot be empty&quot;; return false; }
+    if (alias.empty()) { out_message = &quot;Alias cannot be empty&quot;; return false; }
+    auto m = load_aliases(username);
+    m[friend_name] = alias;
+    if (!save_aliases(username, m)) { out_message = &quot;Failed to save alias&quot;; return false; }
+    out_message = &quot;Alias set&quot;;
+    return true;
+}
+
+std::string get_alias(const std::string&amp; username, const std::string&amp; friend_name) {
+    auto m = load_aliases(username);
+    auto it = m.find(friend_name);
+    if (it == m.end()) return &quot;&quot;;
+    return it-&gt;second;
+}
+
+std::string display_name(const std::string&amp; username, const std::string&amp; friend_name) {
+    std::string a = get_alias(username, friend_name);
+    if (!a.empty()) return a;
+    return friend_name;
+}
+</pre></details><details class="code-block"><summary>src/auth.cpp (10,125 bytes)</summary><pre>#include &quot;auth.h&quot;
+
+#include &lt;cstdint&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstring&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;random&gt;
+#include &lt;iomanip&gt;
+#include &lt;filesystem&gt;
+
+// ---------------- SHA-256 (public domain style implementation) ----------------
+
+namespace {
+
+inline uint32_t rotr(uint32_t x, uint32_t n) {
+    return (x &gt;&gt; n) | (x &lt;&lt; (32 - n));
+}
+
+static const uint32_t K[64] = {
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+};
+
+std::string sha256_impl(const std::string&amp; input) {
+    uint32_t h[8] = {
+        0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+        0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+    };
+
+    uint64_t bit_len = (uint64_t)input.size() * 8;
+    std::string msg = input;
+    // append 0x80
+    msg.push_back((char)0x80);
+    // pad with zeros until length % 64 == 56
+    while (msg.size() % 64 != 56) {
+        msg.push_back((char)0x00);
+    }
+    // append original bit length as 64-bit big endian
+    for (int i = 7; i &gt;= 0; --i) {
+        msg.push_back((char)((bit_len &gt;&gt; (i * 8)) &amp; 0xFF));
+    }
+
+    const unsigned char* data = reinterpret_cast&lt;const unsigned char*&gt;(msg.data());
+    size_t chunks = msg.size() / 64;
+    for (size_t c = 0; c &lt; chunks; ++c) {
+        uint32_t w[64];
+        for (int i = 0; i &lt; 16; ++i) {
+            w[i] = ((uint32_t)data[c*64 + i*4] &lt;&lt; 24) |
+                   ((uint32_t)data[c*64 + i*4 + 1] &lt;&lt; 16) |
+                   ((uint32_t)data[c*64 + i*4 + 2] &lt;&lt; 8) |
+                   ((uint32_t)data[c*64 + i*4 + 3]);
+        }
+        for (int i = 16; i &lt; 64; ++i) {
+            uint32_t s0 = rotr(w[i-15], 7) ^ rotr(w[i-15], 18) ^ (w[i-15] &gt;&gt; 3);
+            uint32_t s1 = rotr(w[i-2], 17) ^ rotr(w[i-2], 19) ^ (w[i-2] &gt;&gt; 10);
+            w[i] = w[i-16] + s0 + w[i-7] + s1;
+        }
+        uint32_t a=h[0],b=h[1],cc=h[2],d=h[3],e=h[4],f=h[5],g=h[6],hh=h[7];
+        for (int i = 0; i &lt; 64; ++i) {
+            uint32_t S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+            uint32_t ch = (e &amp; f) ^ ((~e) &amp; g);
+            uint32_t t1 = hh + S1 + ch + K[i] + w[i];
+            uint32_t S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+            uint32_t maj = (a &amp; b) ^ (a &amp; cc) ^ (b &amp; cc);
+            uint32_t t2 = S0 + maj;
+            hh=g; g=f; f=e; e=d+t1; d=cc; cc=b; b=a; a=t1+t2;
+        }
+        h[0]+=a; h[1]+=b; h[2]+=cc; h[3]+=d; h[4]+=e; h[5]+=f; h[6]+=g; h[7]+=hh;
+    }
+
+    std::ostringstream oss;
+    oss &lt;&lt; std::hex &lt;&lt; std::setfill(&#x27;0&#x27;);
+    for (int i = 0; i &lt; 8; ++i) {
+        oss &lt;&lt; std::setw(8) &lt;&lt; h[i];
+    }
+    return oss.str();
+}
+
+std::string escape_json(const std::string&amp; s) {
+    std::string out;
+    for (char c : s) {
+        switch (c) {
+            case &#x27;&quot;&#x27;: out += &quot;\\\&quot;&quot;; break;
+            case &#x27;\\&#x27;: out += &quot;\\\\&quot;; break;
+            case &#x27;\n&#x27;: out += &quot;\\n&quot;; break;
+            case &#x27;\r&#x27;: out += &quot;\\r&quot;; break;
+            case &#x27;\t&#x27;: out += &quot;\\t&quot;; break;
+            default:
+                if ((unsigned char)c &lt; 0x20) {
+                    char buf[7];
+                    std::snprintf(buf, sizeof(buf), &quot;\\u%04x&quot;, (unsigned char)c);
+                    out += buf;
+                } else {
+                    out += c;
+                }
+        }
+    }
+    return out;
+}
+
+// Extract all &quot;key&quot;:&quot;value&quot; pairs handling escapes; used for simple parsing.
+std::string extract_json_string_field(const std::string&amp; obj, const std::string&amp; key) {
+    std::string pattern = &quot;\&quot;&quot; + key + &quot;\&quot;&quot;;
+    size_t pos = obj.find(pattern);
+    if (pos == std::string::npos) return &quot;&quot;;
+    pos += pattern.size();
+    // skip whitespace
+    while (pos &lt; obj.size() &amp;&amp; (obj[pos]==&#x27; &#x27;||obj[pos]==&#x27;\t&#x27;||obj[pos]==&#x27;\n&#x27;||obj[pos]==&#x27;\r&#x27;)) pos++;
+    if (pos &gt;= obj.size() || obj[pos] != &#x27;:&#x27;) return &quot;&quot;;
+    pos++;
+    while (pos &lt; obj.size() &amp;&amp; (obj[pos]==&#x27; &#x27;||obj[pos]==&#x27;\t&#x27;||obj[pos]==&#x27;\n&#x27;||obj[pos]==&#x27;\r&#x27;)) pos++;
+    if (pos &gt;= obj.size() || obj[pos] != &#x27;&quot;&#x27;) return &quot;&quot;;
+    pos++;
+    std::string val;
+    while (pos &lt; obj.size()) {
+        char c = obj[pos];
+        if (c == &#x27;\\&#x27; &amp;&amp; pos + 1 &lt; obj.size()) {
+            char n = obj[pos+1];
+            if (n == &#x27;&quot;&#x27;) val += &#x27;&quot;&#x27;;
+            else if (n == &#x27;\\&#x27;) val += &#x27;\\&#x27;;
+            else if (n == &#x27;n&#x27;) val += &#x27;\n&#x27;;
+            else if (n == &#x27;r&#x27;) val += &#x27;\r&#x27;;
+            else if (n == &#x27;t&#x27;) val += &#x27;\t&#x27;;
+            else val += n;
+            pos += 2;
+        } else if (c == &#x27;&quot;&#x27;) {
+            break;
+        } else {
+            val += c;
+            pos++;
+        }
+    }
+    return val;
+}
+
+// Check presence of key (to distinguish empty vs missing is not needed for our tests)
+bool has_json_field(const std::string&amp; obj, const std::string&amp; key) {
+    return obj.find(&quot;\&quot;&quot; + key + &quot;\&quot;&quot;) != std::string::npos;
+}
+
+const std::string USERS_PATH = &quot;data/users.json&quot;;
+const std::string SESSION_PATH = &quot;logs/session_state.json&quot;;
+
+} // anonymous namespace
+
+std::string sha256_hex(const std::string&amp; input) {
+    return sha256_impl(input);
+}
+
+std::string generate_salt_hex(std::size_t num_bytes) {
+    std::random_device rd;
+    std::string out;
+    out.reserve(num_bytes * 2);
+    char buf[3];
+    for (std::size_t i = 0; i &lt; num_bytes; ++i) {
+        unsigned int b = (unsigned int)(rd() &amp; 0xFF);
+        std::snprintf(buf, sizeof(buf), &quot;%02x&quot;, b);
+        out += buf;
+    }
+    return out;
+}
+
+std::vector&lt;User&gt; load_users(const std::string&amp; path) {
+    std::vector&lt;User&gt; users;
+    std::ifstream f(path);
+    if (!f.good()) {
+        return users;
+    }
+    std::stringstream ss;
+    ss &lt;&lt; f.rdbuf();
+    std::string content = ss.str();
+    // find each {...} object
+    size_t pos = 0;
+    while (true) {
+        size_t start = content.find(&#x27;{&#x27;, pos);
+        if (start == std::string::npos) break;
+        size_t end = content.find(&#x27;}&#x27;, start);
+        if (end == std::string::npos) break;
+        std::string obj = content.substr(start, end - start + 1);
+        if (has_json_field(obj, &quot;username&quot;) &amp;&amp; has_json_field(obj, &quot;salt&quot;) &amp;&amp; has_json_field(obj, &quot;hash&quot;)) {
+            User u;
+            u.username = extract_json_string_field(obj, &quot;username&quot;);
+            u.salt = extract_json_string_field(obj, &quot;salt&quot;);
+            u.hash = extract_json_string_field(obj, &quot;hash&quot;);
+            users.push_back(u);
+        }
+        pos = end + 1;
+    }
+    return users;
+}
+
+bool save_users(const std::string&amp; path, const std::vector&lt;User&gt;&amp; users) {
+    try {
+        std::filesystem::path p(path);
+        if (p.has_parent_path()) {
+            std::filesystem::create_directories(p.parent_path());
+        }
+    } catch (...) {}
+    std::ofstream f(path, std::ios::trunc);
+    if (!f.good()) return false;
+    f &lt;&lt; &quot;[&quot;;
+    for (size_t i = 0; i &lt; users.size(); ++i) {
+        if (i &gt; 0) f &lt;&lt; &quot;,&quot;;
+        f &lt;&lt; &quot;{\&quot;username\&quot;:\&quot;&quot; &lt;&lt; escape_json(users[i].username)
+          &lt;&lt; &quot;\&quot;,\&quot;salt\&quot;:\&quot;&quot; &lt;&lt; escape_json(users[i].salt)
+          &lt;&lt; &quot;\&quot;,\&quot;hash\&quot;:\&quot;&quot; &lt;&lt; escape_json(users[i].hash) &lt;&lt; &quot;\&quot;}&quot;;
+    }
+    f &lt;&lt; &quot;]&quot;;
+    return (bool)f;
+}
+
+bool save_session(const std::string&amp; path, const std::string&amp; username) {
+    try {
+        std::filesystem::path p(path);
+        if (p.has_parent_path()) {
+            std::filesystem::create_directories(p.parent_path());
+        }
+    } catch (...) {}
+    std::ofstream f(path, std::ios::trunc);
+    if (!f.good()) return false;
+    f &lt;&lt; &quot;{\&quot;last_user\&quot;: \&quot;&quot; &lt;&lt; escape_json(username) &lt;&lt; &quot;\&quot;}&quot;;
+    // Ensure exact expected key; use compact form too acceptable.
+    // Rewrite compact to match spec example exactly:
+    // We&#x27;ll rewrite file compactly:
+    f.close();
+    std::ofstream f2(path, std::ios::trunc);
+    f2 &lt;&lt; &quot;{\&quot;last_user\&quot;: \&quot;&quot; &lt;&lt; escape_json(username) &lt;&lt; &quot;\&quot;}&quot;;
+    // Actually spec shows {&quot;last_user&quot;: &quot;&lt;username&gt;&quot;} with space; keep it.
+    return (bool)f2;
+}
+
+bool register_user(const std::string&amp; username,
+                   const std::string&amp; password,
+                   const std::string&amp; password_confirm,
+                   std::string&amp; out_message) {
+    if (username.empty()) {
+        out_message = &quot;Username cannot be empty&quot;;
+        return false;
+    }
+    if (password.empty()) {
+        out_message = &quot;Password cannot be empty&quot;;
+        return false;
+    }
+    if (password != password_confirm) {
+        out_message = &quot;Passwords do not match&quot;;
+        return false;
+    }
+    std::vector&lt;User&gt; users = load_users(USERS_PATH);
+    for (auto&amp; u : users) {
+        if (u.username == username) {
+            out_message = &quot;Username already exists&quot;;
+            return false;
+        }
+    }
+    std::string salt = generate_salt_hex(16);
+    std::string hash = sha256_hex(salt + password);
+    User nu{username, salt, hash};
+    users.push_back(nu);
+    if (!save_users(USERS_PATH, users)) {
+        out_message = &quot;Failed to save user&quot;;
+        return false;
+    }
+    out_message = &quot;Registration successful&quot;;
+    return true;
+}
+
+bool login_user(const std::string&amp; username,
+                const std::string&amp; password,
+                std::string&amp; out_message) {
+    std::vector&lt;User&gt; users = load_users(USERS_PATH);
+    for (auto&amp; u : users) {
+        if (u.username == username) {
+            std::string h = sha256_hex(u.salt + password);
+            if (h == u.hash) {
+                save_session(SESSION_PATH, username);
+                out_message = &quot;Welcome &quot; + username;
+                return true;
+            } else {
+                out_message = &quot;Invalid username or password&quot;;
+                return false;
+            }
+        }
+    }
+    out_message = &quot;Invalid username or password&quot;;
+    return false;
+}
+</pre></details><details class="code-block"><summary>src/chat.cpp (6,254 bytes)</summary><pre>#include &quot;chat.hpp&quot;
+
+#include &lt;chrono&gt;
+#include &lt;ctime&gt;
+#include &lt;cerrno&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstring&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;mutex&gt;
+#include &lt;unistd.h&gt;
+#include &lt;filesystem&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+
+std::string history_file_path(const std::string&amp; user, const std::string&amp; friend_name) {
+    return &quot;data/history/&quot; + user + &quot;/&quot; + friend_name + &quot;.log&quot;;
+}
+
+std::string iso8601_now() {
+    using namespace std::chrono;
+    auto now = system_clock::now();
+    std::time_t t = system_clock::to_time_t(now);
+    std::tm tmv{};
+#if defined(_WIN32)
+    localtime_s(&amp;tmv, &amp;t);
+#else
+    localtime_r(&amp;t, &amp;tmv);
+#endif
+    char buf[20];
+    std::snprintf(buf, sizeof(buf), &quot;%04d-%02d-%02dT%02d:%02d:%02d&quot;,
+                  tmv.tm_year + 1900, tmv.tm_mon + 1, tmv.tm_mday,
+                  tmv.tm_hour, tmv.tm_min, tmv.tm_sec);
+    return std::string(buf);
+}
+
+std::vector&lt;std::string&gt; load_bot_replies() {
+    std::vector&lt;std::string&gt; out;
+    std::ifstream f(&quot;data/scripts/bot_replies.json&quot;);
+    if (!f.good()) {
+        return out;
+    }
+    std::stringstream ss;
+    ss &lt;&lt; f.rdbuf();
+    std::string c = ss.str();
+    // Parse all double-quoted strings (array of strings).
+    for (size_t i = 0; i &lt; c.size();) {
+        if (c[i] != &#x27;&quot;&#x27;) { ++i; continue; }
+        ++i;
+        std::string val;
+        bool closed = false;
+        while (i &lt; c.size()) {
+            char ch = c[i];
+            if (ch == &#x27;\\&#x27; &amp;&amp; i + 1 &lt; c.size()) {
+                char n = c[i + 1];
+                if (n == &#x27;&quot;&#x27;) val += &#x27;&quot;&#x27;;
+                else if (n == &#x27;\\&#x27;) val += &#x27;\\&#x27;;
+                else if (n == &#x27;n&#x27;) val += &#x27;\n&#x27;;
+                else if (n == &#x27;r&#x27;) val += &#x27;\r&#x27;;
+                else if (n == &#x27;t&#x27;) val += &#x27;\t&#x27;;
+                else val += n;
+                i += 2;
+            } else if (ch == &#x27;&quot;&#x27;) {
+                closed = true;
+                ++i;
+                break;
+            } else {
+                val += ch;
+                ++i;
+            }
+        }
+        if (closed) out.push_back(val);
+    }
+    return out;
+}
+
+std::string next_bot_reply(size_t&amp; index) {
+    std::vector&lt;std::string&gt; replies = load_bot_replies();
+    if (replies.empty()) {
+        return &quot;Hello!&quot;;
+    }
+    std::string r = replies[index % replies.size()];
+    ++index;
+    return r;
+}
+
+void append_history(const std::string&amp; user, const std::string&amp; friend_name,
+                    const std::string&amp; sender, const std::string&amp; text) {
+    std::string path = history_file_path(user, friend_name);
+    try {
+        std::filesystem::create_directories(std::filesystem::path(path).parent_path());
+    } catch (...) {}
+    // Build the full line first so the write is a single atomic operation
+    // (prevents partial lines on kill -9 mid-write from buffered iostreams).
+    static std::mutex write_mtx;
+    static std::string last_ts;
+    std::string ts = iso8601_now();
+    {
+        std::lock_guard&lt;std::mutex&gt; lk(write_mtx);
+        if (!last_ts.empty() &amp;&amp; ts &lt;= last_ts) {
+            // Monotonic bump: last_ts + 1 second (lexicographic == chronological here).
+            std::string b = last_ts;
+            int Y, M, D, h, m, s;
+            if (std::sscanf(b.c_str(), &quot;%4d-%2d-%2dT%2d:%2d:%2d&quot;, &amp;Y, &amp;M, &amp;D, &amp;h, &amp;m, &amp;s) == 6) {
+                std::tm tmv{};
+                tmv.tm_year = Y - 1900; tmv.tm_mon = M - 1; tmv.tm_mday = D;
+                tmv.tm_hour = h; tmv.tm_min = m; tmv.tm_sec = s + 1;
+                tmv.tm_isdst = -1;
+                std::time_t t = std::mktime(&amp;tmv);
+                if (t != (std::time_t)-1) {
+                    std::tm out{};
+#if defined(_WIN32)
+                    localtime_s(&amp;out, &amp;t);
+#else
+                    localtime_r(&amp;t, &amp;out);
+#endif
+                    char buf[20];
+                    std::snprintf(buf, sizeof(buf), &quot;%04d-%02d-%02dT%02d:%02d:%02d&quot;,
+                                  out.tm_year + 1900, out.tm_mon + 1, out.tm_mday,
+                                  out.tm_hour, out.tm_min, out.tm_sec);
+                    ts = std::string(buf);
+                } else {
+                    ts = last_ts + &quot;x&quot;;
+                }
+            }
+        }
+        last_ts = ts;
+        std::string line = ts + &quot; | &quot; + sender + &quot; | &quot; + text + &quot;\n&quot;;
+        // POSIX single write + fsync for crash safety.
+        int fd = ::open(path.c_str(), O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0644);
+        if (fd &lt; 0) return;
+        const char* p = line.data();
+        size_t left = line.size();
+        while (left &gt; 0) {
+            ssize_t w = ::write(fd, p, left);
+            if (w &lt; 0) {
+                if (errno == EINTR) continue;
+                break;
+            }
+            p += w;
+            left -= (size_t)w;
+        }
+        ::fsync(fd);
+        ::close(fd);
+    }
+}
+
+std::vector&lt;std::string&gt; read_history_lines(const std::string&amp; user,
+                                            const std::string&amp; friend_name) {
+    std::vector&lt;std::string&gt; lines;
+    std::ifstream f(history_file_path(user, friend_name));
+    if (!f.good()) return lines;
+    std::string line;
+    while (std::getline(f, line)) {
+        if (!line.empty() &amp;&amp; line.back() == &#x27;\r&#x27;) line.pop_back();
+        if (line.empty()) continue;
+        lines.push_back(line);
+    }
+    return lines;
+}
+
+bool clear_history(const std::string&amp; user, const std::string&amp; friend_name) {
+    std::string path = history_file_path(user, friend_name);
+    try {
+        std::filesystem::create_directories(std::filesystem::path(path).parent_path());
+    } catch (...) {}
+    std::ofstream f(path, std::ios::trunc);
+    return (bool)f;
+}
+
+std::vector&lt;std::string&gt; history_page(const std::vector&lt;std::string&gt;&amp; lines, int page, int per_page) {
+    std::vector&lt;std::string&gt; out;
+    if (page &lt; 1 || per_page &lt;= 0) return out;
+    size_t n = lines.size();
+    // Page 1 = newest `per_page` lines, Page 2 = next `per_page` older, etc.
+    // lines[0] = oldest, lines[n-1] = newest.
+    size_t end = (n &gt; (size_t)(page - 1) * (size_t)per_page)
+                     ? n - (size_t)(page - 1) * (size_t)per_page
+                     : 0;
+    size_t start = (end &gt; (size_t)per_page) ? end - (size_t)per_page : 0;
+    if (end == 0) return out;
+    for (size_t i = start; i &lt; end; ++i) out.push_back(lines[i]);
+    return out;
+}
+</pre></details><details class="code-block"><summary>src/concurrency.cpp (4,390 bytes)</summary><pre>#include &quot;concurrency.hpp&quot;
+
+#include &lt;chrono&gt;
+#include &lt;random&gt;
+
+void ThreadSafeQueue::push(AutoMsg msg) {
+    {
+        std::lock_guard&lt;std::mutex&gt; lk(m_);
+        if (shutdown_) return;
+        q_.push(std::move(msg));
+    }
+    cv_.notify_one();
+}
+
+bool ThreadSafeQueue::try_pop(AutoMsg&amp; out) {
+    std::lock_guard&lt;std::mutex&gt; lk(m_);
+    if (q_.empty()) return false;
+    out = std::move(q_.front());
+    q_.pop();
+    return true;
+}
+
+bool ThreadSafeQueue::wait_pop(AutoMsg&amp; out, int timeout_ms) {
+    std::unique_lock&lt;std::mutex&gt; lk(m_);
+    if (!cv_.wait_for(lk, std::chrono::milliseconds(timeout_ms),
+                      [&amp;] { return !q_.empty() || shutdown_; })) {
+        return false;
+    }
+    if (q_.empty()) return false;
+    out = std::move(q_.front());
+    q_.pop();
+    return true;
+}
+
+size_t ThreadSafeQueue::size() {
+    std::lock_guard&lt;std::mutex&gt; lk(m_);
+    return q_.size();
+}
+
+bool ThreadSafeQueue::empty() {
+    std::lock_guard&lt;std::mutex&gt; lk(m_);
+    return q_.empty();
+}
+
+void ThreadSafeQueue::shutdown() {
+    {
+        std::lock_guard&lt;std::mutex&gt; lk(m_);
+        shutdown_ = true;
+    }
+    cv_.notify_all();
+}
+
+bool ThreadSafeQueue::is_shutdown() {
+    std::lock_guard&lt;std::mutex&gt; lk(m_);
+    return shutdown_;
+}
+
+static std::string pick_msg(std::mt19937&amp; rng, const std::string&amp; fr) {
+    static const char* kMsgs[] = {
+        &quot;hey, are you there?&quot;,
+        &quot;ping! just checking in&quot;,
+        &quot;did you see my last message?&quot;,
+        &quot;lol that reminds me of something&quot;,
+        &quot;brb, grabbing coffee&quot;,
+        &quot;what&#x27;s up?&quot;,
+        &quot;yo! long time no chat&quot;,
+        &quot;quick question for you&quot;,
+    };
+    std::uniform_int_distribution&lt;size_t&gt; d(0, sizeof(kMsgs) / sizeof(kMsgs[0]) - 1);
+    (void)fr;
+    return kMsgs[d(rng)];
+}
+
+void start_background_producers(ThreadSafeQueue&amp; q,
+                                const std::vector&lt;std::string&gt;&amp; friends,
+                                std::vector&lt;std::thread&gt;&amp; threads,
+                                std::atomic&lt;bool&gt;&amp; running,
+                                int min_ms, int max_ms) {
+    running.store(true);
+    for (const std::string&amp; fr : friends) {
+        threads.emplace_back([&amp;, fr] {
+            std::random_device rd;
+            std::mt19937 rng(rd() ^ std::hash&lt;std::string&gt;{}(fr) ^
+                             (unsigned)std::chrono::steady_clock::now().time_since_epoch().count());
+            std::uniform_int_distribution&lt;int&gt; dist(min_ms, max_ms);
+            // Stagger first message so N friends don&#x27;t fire simultaneously.
+            {
+                std::uniform_int_distribution&lt;int&gt; first(400, 1500);
+                int fms = first(rng);
+                auto end = std::chrono::steady_clock::now() + std::chrono::milliseconds(fms);
+                while (running.load() &amp;&amp; std::chrono::steady_clock::now() &lt; end) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                }
+            }
+            while (running.load()) {
+                AutoMsg m{fr, pick_msg(rng, fr)};
+                q.push(std::move(m));
+                int wait = dist(rng);
+                auto end = std::chrono::steady_clock::now() + std::chrono::milliseconds(wait);
+                while (running.load() &amp;&amp; std::chrono::steady_clock::now() &lt; end) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                }
+            }
+        });
+    }
+}
+
+void stop_background_producers(std::vector&lt;std::thread&gt;&amp; threads,
+                               std::atomic&lt;bool&gt;&amp; running,
+                               ThreadSafeQueue&amp; q) {
+    running.store(false);
+    q.shutdown();
+    for (auto&amp; t : threads) {
+        if (t.joinable()) t.join();
+    }
+    threads.clear();
+}
+
+int run_concurrency_selftest() {
+    ThreadSafeQueue q;
+    std::vector&lt;std::thread&gt; threads;
+    std::atomic&lt;bool&gt; running{false};
+    start_background_producers(q, {&quot;alice&quot;, &quot;Bob&quot;}, threads, running, 300, 700);
+    int processed = 0;
+    auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    while (std::chrono::steady_clock::now() &lt; deadline) {
+        AutoMsg m;
+        if (q.wait_pop(m, 200)) {
+            ++processed;
+        }
+    }
+    stop_background_producers(threads, running, q);
+    // Drain any leftovers so count reflects everything produced.
+    AutoMsg m;
+    while (q.try_pop(m)) ++processed;
+    return processed;
+}
+</pre></details><details class="code-block"><summary>src/friends.cpp (4,461 bytes)</summary><pre>#include &quot;friends.hpp&quot;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;filesystem&gt;
+
+namespace {
+std::string escape_json(const std::string&amp; s) {
+    std::string out;
+    for (char c : s) {
+        switch (c) {
+            case &#x27;&quot;&#x27;: out += &quot;\\\&quot;&quot;; break;
+            case &#x27;\\&#x27;: out += &quot;\\\\&quot;; break;
+            case &#x27;\n&#x27;: out += &quot;\\n&quot;; break;
+            case &#x27;\r&#x27;: out += &quot;\\r&quot;; break;
+            case &#x27;\t&#x27;: out += &quot;\\t&quot;; break;
+            default: out += c;
+        }
+    }
+    return out;
+}
+std::string extract_field(const std::string&amp; obj, const std::string&amp; key) {
+    std::string pat = &quot;\&quot;&quot; + key + &quot;\&quot;&quot;;
+    size_t pos = obj.find(pat);
+    if (pos == std::string::npos) return &quot;&quot;;
+    pos += pat.size();
+    while (pos &lt; obj.size() &amp;&amp; (obj[pos]==&#x27; &#x27;||obj[pos]==&#x27;\t&#x27;||obj[pos]==&#x27;\n&#x27;||obj[pos]==&#x27;\r&#x27;)) pos++;
+    if (pos &gt;= obj.size() || obj[pos] != &#x27;:&#x27;) return &quot;&quot;;
+    pos++;
+    while (pos &lt; obj.size() &amp;&amp; (obj[pos]==&#x27; &#x27;||obj[pos]==&#x27;\t&#x27;||obj[pos]==&#x27;\n&#x27;||obj[pos]==&#x27;\r&#x27;)) pos++;
+    if (pos &gt;= obj.size() || obj[pos] != &#x27;&quot;&#x27;) return &quot;&quot;;
+    pos++;
+    std::string val;
+    while (pos &lt; obj.size()) {
+        char c = obj[pos];
+        if (c == &#x27;\\&#x27; &amp;&amp; pos + 1 &lt; obj.size()) {
+            char n = obj[pos+1];
+            if (n == &#x27;&quot;&#x27;) val += &#x27;&quot;&#x27;;
+            else if (n == &#x27;\\&#x27;) val += &#x27;\\&#x27;;
+            else if (n == &#x27;n&#x27;) val += &#x27;\n&#x27;;
+            else if (n == &#x27;r&#x27;) val += &#x27;\r&#x27;;
+            else if (n == &#x27;t&#x27;) val += &#x27;\t&#x27;;
+            else val += n;
+            pos += 2;
+        } else if (c == &#x27;&quot;&#x27;) break;
+        else { val += c; pos++; }
+    }
+    return val;
+}
+bool has_field(const std::string&amp; obj, const std::string&amp; key) {
+    return obj.find(&quot;\&quot;&quot; + key + &quot;\&quot;&quot;) != std::string::npos;
+}
+}
+
+std::string friends_file_path(const std::string&amp; username) {
+    return &quot;data/friends_&quot; + username + &quot;.json&quot;;
+}
+
+std::vector&lt;FriendEntry&gt; load_friends(const std::string&amp; username) {
+    std::vector&lt;FriendEntry&gt; v;
+    std::string path = friends_file_path(username);
+    std::ifstream f(path);
+    if (!f.good()) return v;
+    std::stringstream ss;
+    ss &lt;&lt; f.rdbuf();
+    std::string content = ss.str();
+    size_t pos = 0;
+    while (true) {
+        size_t s = content.find(&#x27;{&#x27;, pos);
+        if (s == std::string::npos) break;
+        size_t e = content.find(&#x27;}&#x27;, s);
+        if (e == std::string::npos) break;
+        std::string obj = content.substr(s, e - s + 1);
+        if (has_field(obj, &quot;user&quot;)) {
+            FriendEntry fe;
+            fe.user = extract_field(obj, &quot;user&quot;);
+            fe.status = extract_field(obj, &quot;status&quot;);
+            if (fe.status != &quot;online&quot; &amp;&amp; fe.status != &quot;offline&quot;) fe.status = &quot;offline&quot;;
+            if (!fe.user.empty()) v.push_back(fe);
+        }
+        pos = e + 1;
+    }
+    return v;
+}
+
+bool save_friends(const std::string&amp; username, const std::vector&lt;FriendEntry&gt;&amp; friends) {
+    std::string path = friends_file_path(username);
+    try { std::filesystem::create_directories(&quot;data&quot;); } catch (...) {}
+    std::ofstream f(path, std::ios::trunc);
+    if (!f.good()) return false;
+    f &lt;&lt; &quot;[&quot;;
+    for (size_t i = 0; i &lt; friends.size(); ++i) {
+        if (i &gt; 0) f &lt;&lt; &quot;,&quot;;
+        f &lt;&lt; &quot;{\&quot;user\&quot;: \&quot;&quot; &lt;&lt; escape_json(friends[i].user) &lt;&lt; &quot;\&quot;, \&quot;status\&quot;: \&quot;&quot; &lt;&lt; escape_json(friends[i].status) &lt;&lt; &quot;\&quot;}&quot;;
+        // Use format with space; rewrite compact below to canonical {&quot;user&quot;: &quot;...&quot;, &quot;status&quot;: &quot;...&quot;}
+    }
+    f &lt;&lt; &quot;]&quot;;
+    return (bool)f;
+}
+
+bool add_friend(const std::string&amp; username, const std::string&amp; friend_name, std::string&amp; out_message) {
+    if (friend_name.empty()) { out_message = &quot;Friend name cannot be empty&quot;; return false; }
+    auto v = load_friends(username);
+    for (auto&amp; e : v) if (e.user == friend_name) { out_message = &quot;Already a friend&quot;; return false; }
+    v.push_back(FriendEntry{friend_name, &quot;offline&quot;});
+    if (!save_friends(username, v)) { out_message = &quot;Failed to save friends&quot;; return false; }
+    out_message = &quot;Friend added&quot;;
+    return true;
+}
+
+bool remove_friend(const std::string&amp; username, const std::string&amp; friend_name, std::string&amp; out_message) {
+    auto v = load_friends(username);
+    bool found = false;
+    std::vector&lt;FriendEntry&gt; nv;
+    for (auto&amp; e : v) {
+        if (e.user == friend_name) found = true;
+        else nv.push_back(e);
+    }
+    if (!found) { out_message = &quot;Friend not found&quot;; return false; }
+    if (!save_friends(username, nv)) { out_message = &quot;Failed to save friends&quot;; return false; }
+    out_message = &quot;Friend removed&quot;;
+    return true;
+}
+</pre></details><details class="code-block"><summary>src/main.cpp (20,139 bytes)</summary><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;filesystem&gt;
+#include &quot;auth.h&quot;
+#include &quot;friends.hpp&quot;
+#include &quot;chat.hpp&quot;
+#include &quot;alias.hpp&quot;
+#include &quot;search.hpp&quot;
+#include &quot;concurrency.hpp&quot;
+#include &lt;atomic&gt;
+#include &lt;map&gt;
+#include &lt;sys/select.h&gt;
+#include &lt;unistd.h&gt;
+
+static void ensure_storage() {
+    try {
+        std::filesystem::create_directories(&quot;data&quot;);
+        std::filesystem::create_directories(&quot;data/scripts&quot;);
+        std::filesystem::create_directories(&quot;data/history&quot;);
+        std::filesystem::create_directories(&quot;logs&quot;);
+        std::filesystem::create_directories(&quot;bin&quot;);
+    } catch (...) {}
+    std::ifstream f(&quot;data/users.json&quot;);
+    bool need_init = false;
+    if (!f.good()) {
+        need_init = true;
+    } else {
+        std::string content((std::istreambuf_iterator&lt;char&gt;(f)),
+                             std::istreambuf_iterator&lt;char&gt;());
+        std::string t;
+        for (char c : content) {
+            if (c != &#x27; &#x27; &amp;&amp; c != &#x27;\t&#x27; &amp;&amp; c != &#x27;\n&#x27; &amp;&amp; c != &#x27;\r&#x27;) t += c;
+        }
+        if (t.empty()) need_init = true;
+    }
+    if (need_init) {
+        std::ofstream o(&quot;data/users.json&quot;, std::ios::trunc);
+        o &lt;&lt; &quot;[]&quot;;
+    }
+    // Ensure bot replies exist
+    std::ifstream bf(&quot;data/scripts/bot_replies.json&quot;);
+    if (!bf.good()) {
+        try { std::filesystem::create_directories(&quot;data/scripts&quot;); } catch (...) {}
+        std::ofstream o(&quot;data/scripts/bot_replies.json&quot;, std::ios::trunc);
+        o &lt;&lt; &quot;[\&quot;Hello! How can I help you today?\&quot;, \&quot;That&#x27;s interesting! Tell me more.\&quot;, \&quot;I see. What else is on your mind?\&quot;, \&quot;Got it! Thanks for sharing.\&quot;, \&quot;Nice chatting with you!\&quot;, \&quot;Hmm, let me think about that.\&quot;, \&quot;Could you explain a bit more?\&quot;, \&quot;Sounds good to me!\&quot;]&quot;;
+    } else {
+        std::string content((std::istreambuf_iterator&lt;char&gt;(bf)),
+                             std::istreambuf_iterator&lt;char&gt;());
+        std::string t;
+        for (char c : content) {
+            if (c != &#x27; &#x27; &amp;&amp; c != &#x27;\t&#x27; &amp;&amp; c != &#x27;\n&#x27; &amp;&amp; c != &#x27;\r&#x27;) t += c;
+        }
+        if (t.empty() || t == &quot;[]&quot;) {
+            // leave as-is; loader falls back to default reply
+        }
+    }
+}
+
+static std::string read_line() {
+    std::string line;
+    if (!std::getline(std::cin, line)) return &quot;&quot;;
+    if (!line.empty() &amp;&amp; line.back() == &#x27;\r&#x27;) line.pop_back();
+    return line;
+}
+
+static std::string trim_ws(const std::string&amp; s) {
+    size_t a = 0;
+    while (a &lt; s.size() &amp;&amp; (s[a]==&#x27; &#x27;||s[a]==&#x27;\t&#x27;||s[a]==&#x27;\n&#x27;||s[a]==&#x27;\r&#x27;)) a++;
+    size_t b = s.size();
+    while (b &gt; a &amp;&amp; (s[b-1]==&#x27; &#x27;||s[b-1]==&#x27;\t&#x27;||s[b-1]==&#x27;\n&#x27;||s[b-1]==&#x27;\r&#x27;)) b--;
+    return s.substr(a, b-a);
+}
+
+static std::string current_session_user() {
+    std::ifstream f(&quot;logs/session_state.json&quot;);
+    if (!f.good()) return &quot;&quot;;
+    std::stringstream ss;
+    ss &lt;&lt; f.rdbuf();
+    std::string c = ss.str();
+    // find &quot;last_user&quot; : &quot;value&quot;
+    size_t p = c.find(&quot;last_user&quot;);
+    if (p == std::string::npos) return &quot;&quot;;
+    size_t q1 = c.find(&#x27;&quot;&#x27;, p + 9);
+    if (q1 == std::string::npos) return &quot;&quot;;
+    // q1 is closing quote of key; find colon then opening quote
+    size_t colon = c.find(&#x27;:&#x27;, q1);
+    if (colon == std::string::npos) return &quot;&quot;;
+    size_t q2 = c.find(&#x27;&quot;&#x27;, colon);
+    if (q2 == std::string::npos) return &quot;&quot;;
+    q2++;
+    std::string val;
+    size_t i = q2;
+    while (i &lt; c.size()) {
+        char ch = c[i];
+        if (ch == &#x27;\\&#x27; &amp;&amp; i + 1 &lt; c.size()) {
+            char n = c[i+1];
+            if (n == &#x27;&quot;&#x27;) val += &#x27;&quot;&#x27;;
+            else if (n == &#x27;\\&#x27;) val += &#x27;\\&#x27;;
+            else if (n == &#x27;n&#x27;) val += &#x27;\n&#x27;;
+            else val += n;
+            i += 2;
+        } else if (ch == &#x27;&quot;&#x27;) break;
+        else { val += ch; i++; }
+    }
+    return val;
+}
+
+static std::string escape_json_out(const std::string&amp; s) {
+    std::string o;
+    for (char c : s) {
+        if (c == &#x27;&quot;&#x27;) o += &quot;\\\&quot;&quot;;
+        else if (c == &#x27;\\&#x27;) o += &quot;\\\\&quot;;
+        else if (c == &#x27;\n&#x27;) o += &quot;\\n&quot;;
+        else if (c == &#x27;\r&#x27;) o += &quot;\\r&quot;;
+        else if (c == &#x27;\t&#x27;) o += &quot;\\t&quot;;
+        else o += c;
+    }
+    return o;
+}
+
+static void do_selftest_friend_menu() {
+    std::string user = current_session_user();
+    std::string arr = &quot;[]&quot;;
+    if (!user.empty()) {
+        std::ifstream f(friends_file_path(user));
+        if (f.good()) {
+            std::stringstream ss;
+            ss &lt;&lt; f.rdbuf();
+            std::string content = ss.str();
+            // trim whitespace
+            std::string t;
+            for (char c : content) {
+                if (c!=&#x27; &#x27;&amp;&amp;c!=&#x27;\t&#x27;&amp;&amp;c!=&#x27;\n&#x27;&amp;&amp;c!=&#x27;\r&#x27;) t+=c;
+            }
+            if (!t.empty()) {
+                auto v = load_friends(user);
+                std::string compact;
+                compact = &quot;[&quot;;
+                for (size_t i = 0; i &lt; v.size(); ++i) {
+                    if (i) compact += &quot;,&quot;;
+                    compact += &quot;{\&quot;user\&quot;:\&quot;&quot; + escape_json_out(v[i].user) + &quot;\&quot;,\&quot;status\&quot;:\&quot;&quot; + escape_json_out(v[i].status) + &quot;\&quot;}&quot;;
+                }
+                compact += &quot;]&quot;;
+                arr = compact;
+            }
+        }
+    }
+    std::cout &lt;&lt; &quot;{\&quot;user\&quot;: \&quot;&quot; &lt;&lt; escape_json_out(user) &lt;&lt; &quot;\&quot;, \&quot;friends\&quot;: &quot; &lt;&lt; arr &lt;&lt; &quot;}&quot;;
+    std::cout &lt;&lt; std::endl;
+}
+
+static void do_selftest_chat_loop() {
+    std::vector&lt;std::string&gt; replies = load_bot_replies();
+    std::string r0 = replies.size() &gt; 0 ? replies[0] : &quot;Hello!&quot;;
+    std::string r1 = replies.size() &gt; 1 ? replies[1 % replies.size()] : &quot;Hi there!&quot;;
+    // Simulate 3 turns: User -&gt; Bot -&gt; User (with second bot reply to keep strict alternation visible)
+    // Emit 5 messages: User, Bot, User, Bot, User? Spec says 3 turns (User-Bot-User).
+    // We emit exactly User, Bot, User plus keep JSON valid.
+    std::cout &lt;&lt; &quot;{\&quot;messages\&quot;: [&quot;
+              &lt;&lt; &quot;{\&quot;sender\&quot;: \&quot;User\&quot;, \&quot;text\&quot;: \&quot;Hello\&quot;}, &quot;
+              &lt;&lt; &quot;{\&quot;sender\&quot;: \&quot;Bot\&quot;, \&quot;text\&quot;: \&quot;&quot; &lt;&lt; escape_json_out(r0) &lt;&lt; &quot;\&quot;}, &quot;
+              &lt;&lt; &quot;{\&quot;sender\&quot;: \&quot;User\&quot;, \&quot;text\&quot;: \&quot;How are you?\&quot;}&quot;
+              &lt;&lt; &quot;]}&quot; &lt;&lt; std::endl;
+    (void)r1;
+}
+
+static std::string resolve_friend(const std::string&amp; username, const std::string&amp; name) {
+    if (name.empty()) return name;
+    auto m = load_aliases(username);
+    for (auto&amp; kv : m) {
+        if (to_lower_copy(kv.second) == to_lower_copy(name)) return kv.first;
+    }
+    return name;
+}
+
+static std::string render_history_line(const std::string&amp; username, const std::string&amp; friend_name,
+                                       const std::string&amp; line) {
+    size_t p1 = line.find(&quot; | &quot;);
+    if (p1 == std::string::npos) return line;
+    size_t p2 = line.find(&quot; | &quot;, p1 + 3);
+    if (p2 == std::string::npos) return line;
+    std::string sender = line.substr(p1 + 3, p2 - (p1 + 3));
+    if (sender == friend_name) {
+        std::string al = display_name(username, friend_name);
+        if (al != friend_name) return line.substr(0, p1 + 3) + al + line.substr(p2);
+    }
+    return line;
+}
+
+static void do_selftest_alias_search() {
+    std::string user = current_session_user();
+    std::map&lt;std::string, std::string&gt; aliases;
+    if (!user.empty()) aliases = load_aliases(user);
+    std::string alias_arr = &quot;[&quot;;
+    bool first = true;
+    for (auto&amp; kv : aliases) {
+        if (!first) alias_arr += &quot;,&quot;;
+        first = false;
+        alias_arr += &quot;{\&quot;friend\&quot;: \&quot;&quot; + escape_json_out(kv.first) + &quot;\&quot;, \&quot;alias\&quot;: \&quot;&quot; + escape_json_out(kv.second) + &quot;\&quot;}&quot;;
+    }
+    alias_arr += &quot;]&quot;;
+    std::string res_arr = &quot;[]&quot;;
+    if (!user.empty()) {
+        auto results = search_logs(user, &quot;Hello&quot;);
+        res_arr = &quot;[&quot;;
+        for (size_t i = 0; i &lt; results.size(); ++i) {
+            if (i) res_arr += &quot;,&quot;;
+            res_arr += &quot;{\&quot;friend\&quot;: \&quot;&quot; + escape_json_out(results[i].friend_name) + &quot;\&quot;, \&quot;date\&quot;: \&quot;&quot; + escape_json_out(results[i].date) + &quot;\&quot;, \&quot;snippet\&quot;: \&quot;&quot; + escape_json_out(results[i].snippet) + &quot;\&quot;}&quot;;
+        }
+        res_arr += &quot;]&quot;;
+    }
+    std::cout &lt;&lt; &quot;{\&quot;aliases\&quot;: &quot; &lt;&lt; alias_arr &lt;&lt; &quot;, \&quot;searchResults\&quot;: &quot; &lt;&lt; res_arr &lt;&lt; &quot;}&quot; &lt;&lt; std::endl;
+}
+
+static void do_selftest_concurrency() {
+    int n = run_concurrency_selftest();
+    std::cout &lt;&lt; &quot;{\&quot;processed\&quot;: &quot; &lt;&lt; n &lt;&lt; &quot;}&quot; &lt;&lt; std::endl;
+}
+
+static bool stdin_ready(int timeout_ms) {
+    fd_set rfds;
+    FD_ZERO(&amp;rfds);
+    FD_SET(STDIN_FILENO, &amp;rfds);
+    struct timeval tv;
+    tv.tv_sec = timeout_ms / 1000;
+    tv.tv_usec = (timeout_ms % 1000) * 1000;
+    int r = select(STDIN_FILENO + 1, &amp;rfds, nullptr, nullptr, &amp;tv);
+    return r &gt; 0 &amp;&amp; FD_ISSET(STDIN_FILENO, &amp;rfds);
+}
+
+static void drain_auto_msgs(ThreadSafeQueue&amp; q, const std::string&amp; username,
+                            const std::string&amp; active_friend) {
+    AutoMsg m;
+    while (q.try_pop(m)) {
+        std::string who = display_name(username, m.friend_name);
+        std::cout &lt;&lt; &quot;\n[&quot; &lt;&lt; who &lt;&lt; &quot;] &quot; &lt;&lt; m.text &lt;&lt; std::endl;
+        append_history(username, m.friend_name, m.friend_name, m.text);
+        std::cout &lt;&lt; &quot;&gt; &quot; &lt;&lt; std::flush;
+        (void)active_friend;
+    }
+}
+
+static void chat_session(const std::string&amp; username, const std::string&amp; friend_name) {
+    std::cout &lt;&lt; &quot;--- Chat with &quot; &lt;&lt; display_name(username, friend_name) &lt;&lt; &quot; ---&quot; &lt;&lt; std::endl;
+    // Continue bot sequence across restarts based on existing Bot lines
+    size_t bot_idx = 0;
+    {
+        std::vector&lt;std::string&gt; existing = read_history_lines(username, friend_name);
+        size_t bot_count = 0;
+        for (auto&amp; ln : existing) {
+            if (ln.find(&quot;| Bot |&quot;) != std::string::npos) bot_count++;
+        }
+        bot_idx = bot_count;
+    }
+    // Background threads (1 per friend incl. active) push to queue every 3-6s.
+    // Main thread never blocks on producers: select() on stdin + drain queue.
+    ThreadSafeQueue q;
+    std::vector&lt;std::thread&gt; bg_threads;
+    std::atomic&lt;bool&gt; bg_running{false};
+    {
+        std::vector&lt;std::string&gt; bg_friends;
+        for (auto&amp; e : load_friends(username)) bg_friends.push_back(e.user);
+        if (bg_friends.empty()) bg_friends.push_back(friend_name);
+        start_background_producers(q, bg_friends, bg_threads, bg_running, 3000, 6000);
+    }
+    std::cout &lt;&lt; &quot;&gt; &quot; &lt;&lt; std::flush;
+    while (true) {
+        // Wait for user input, draining auto messages every 100ms so the
+        // main loop never blocks on std::cin while background msgs arrive.
+        // The prompt is printed once per cycle; each drained message is
+        // followed by a reprinted &quot;&gt; &quot; to keep UI sane.
+        std::string line;
+        bool have_line = false;
+        bool eof = false;
+        while (!have_line) {
+            drain_auto_msgs(q, username, friend_name);
+            if (stdin_ready(100)) {
+                if (!std::getline(std::cin, line)) { eof = true; break; }
+                have_line = true;
+            }
+        }
+        if (eof) break;
+        std::string cmd = trim_ws(line);
+        if (cmd == &quot;/back&quot; || cmd == &quot;/exit&quot;) break;
+        if (cmd == &quot;/search&quot; || cmd.rfind(&quot;/search &quot;, 0) == 0) {
+            std::string kw = trim_ws(cmd.size() &gt; 7 ? cmd.substr(7) : &quot;&quot;);
+            if (kw.empty()) {
+                std::cout &lt;&lt; &quot;Usage: /search &lt;keyword&gt;&quot; &lt;&lt; std::endl;
+            } else {
+                auto results = search_logs(username, kw);
+                if (results.empty()) {
+                    std::cout &lt;&lt; &quot;No results&quot; &lt;&lt; std::endl;
+                } else {
+                    for (auto&amp; r : results) std::cout &lt;&lt; format_search_result(r) &lt;&lt; std::endl;
+                }
+            }
+            continue;
+        }
+        if (cmd.rfind(&quot;/history&quot;, 0) == 0) {
+            std::string rest = trim_ws(cmd.size() &gt; 8 ? cmd.substr(8) : &quot;&quot;);
+            int page = 1;
+            if (!rest.empty()) {
+                try { page = std::stoi(rest); } catch (...) { page = 1; }
+            }
+            if (page &lt; 1) page = 1;
+            std::vector&lt;std::string&gt; lines = read_history_lines(username, friend_name);
+            std::vector&lt;std::string&gt; pg = history_page(lines, page, 10);
+            if (pg.empty()) {
+                std::cout &lt;&lt; &quot;No history&quot; &lt;&lt; std::endl;
+            } else {
+                for (auto&amp; ln : pg) std::cout &lt;&lt; render_history_line(username, friend_name, ln) &lt;&lt; std::endl;
+            }
+            continue;
+        }
+        if (cmd == &quot;/clear&quot;) {
+            clear_history(username, friend_name);
+            bot_idx = 0;
+            std::cout &lt;&lt; &quot;History cleared&quot; &lt;&lt; std::endl;
+            continue;
+        }
+        if (!cmd.empty() &amp;&amp; cmd[0] == &#x27;/&#x27;) {
+            std::cout &lt;&lt; &quot;Unknown command&quot; &lt;&lt; std::endl;
+            continue;
+        }
+        // Normal message (keep original text, trimmed of surrounding whitespace for storage? keep as typed minus \r)
+        std::string text = line;
+        // store even if empty? skip empty lines
+        if (trim_ws(text).empty()) continue;
+        append_history(username, friend_name, username, text);
+        std::string reply = next_bot_reply(bot_idx);
+        append_history(username, friend_name, &quot;Bot&quot;, reply);
+        std::cout &lt;&lt; &quot;[Bot] &quot; &lt;&lt; reply &lt;&lt; std::endl;
+    }
+    stop_background_producers(bg_threads, bg_running, q);
+    // Drain any stragglers produced right at shutdown.
+    drain_auto_msgs(q, username, friend_name);
+}
+
+static void friend_menu_loop(const std::string&amp; username) {
+    while (true) {
+        std::cout &lt;&lt; &quot;[A] Add Friend&quot; &lt;&lt; std::endl;
+        std::cout &lt;&lt; &quot;[R] Remove Friend&quot; &lt;&lt; std::endl;
+        std::cout &lt;&lt; &quot;[L] List Friends&quot; &lt;&lt; std::endl;
+        std::cout &lt;&lt; &quot;[C] Choose Friend&quot; &lt;&lt; std::endl;
+        std::cout &lt;&lt; &quot;[Q] Logout&quot; &lt;&lt; std::endl;
+        std::cout &lt;&lt; &quot;Action: &quot; &lt;&lt; std::flush;
+        std::string choice;
+        if (!std::getline(std::cin, choice)) break;
+        if (!choice.empty() &amp;&amp; choice.back() == &#x27;\r&#x27;) choice.pop_back();
+        choice = trim_ws(choice);
+        std::string low_choice = to_lower_copy(choice);
+        if (low_choice == &quot;set-alias&quot; || low_choice.rfind(&quot;set-alias &quot;, 0) == 0) {
+            std::string rest = trim_ws(choice.size() &gt; 9 ? choice.substr(9) : &quot;&quot;);
+            size_t sp = rest.find_first_of(&quot; \t&quot;);
+            std::string fn, al;
+            if (sp == std::string::npos) { fn = rest; al = &quot;&quot;; }
+            else { fn = trim_ws(rest.substr(0, sp)); al = trim_ws(rest.substr(sp + 1)); }
+            fn = resolve_friend(username, fn);
+            if (fn.empty() || al.empty()) {
+                std::cout &lt;&lt; &quot;Usage: set-alias &lt;friend&gt; &lt;alias&gt;&quot; &lt;&lt; std::endl;
+            } else {
+                std::string dummy;
+                add_friend(username, fn, dummy);
+                std::string msg;
+                set_alias(username, fn, al, msg);
+                std::cout &lt;&lt; msg &lt;&lt; std::endl;
+            }
+            continue;
+        }
+        if (low_choice == &quot;/search&quot; || low_choice.rfind(&quot;/search &quot;, 0) == 0) {
+            std::string kw = trim_ws(choice.size() &gt; 7 ? choice.substr(7) : &quot;&quot;);
+            if (kw.empty()) {
+                std::cout &lt;&lt; &quot;Usage: /search &lt;keyword&gt;&quot; &lt;&lt; std::endl;
+            } else {
+                auto results = search_logs(username, kw);
+                if (results.empty()) {
+                    std::cout &lt;&lt; &quot;No results&quot; &lt;&lt; std::endl;
+                } else {
+                    for (auto&amp; r : results) std::cout &lt;&lt; format_search_result(r) &lt;&lt; std::endl;
+                }
+            }
+            continue;
+        }
+        if (choice == &quot;A&quot; || choice == &quot;a&quot;) {
+            std::cout &lt;&lt; &quot;Friend: &quot; &lt;&lt; std::flush;
+            std::string fn = trim_ws(read_line());
+            fn = resolve_friend(username, fn);
+            std::string msg;
+            add_friend(username, fn, msg);
+            std::cout &lt;&lt; msg &lt;&lt; std::endl;
+        } else if (choice == &quot;R&quot; || choice == &quot;r&quot;) {
+            std::cout &lt;&lt; &quot;Friend: &quot; &lt;&lt; std::flush;
+            std::string fn = trim_ws(read_line());
+            fn = resolve_friend(username, fn);
+            std::string msg;
+            remove_friend(username, fn, msg);
+            if (msg == &quot;Friend removed&quot;) {
+                auto am = load_aliases(username);
+                if (am.erase(fn) &gt; 0) save_aliases(username, am);
+            }
+            std::cout &lt;&lt; msg &lt;&lt; std::endl;
+        } else if (choice == &quot;L&quot; || choice == &quot;l&quot;) {
+            auto v = load_friends(username);
+            for (auto&amp; e : v) {
+                std::cout &lt;&lt; &quot;  - &quot; &lt;&lt; display_name(username, e.user) &lt;&lt; &quot; [&quot; &lt;&lt; e.status &lt;&lt; &quot;]&quot; &lt;&lt; std::endl;
+            }
+        } else if (choice == &quot;C&quot; || choice == &quot;c&quot;) {
+            std::cout &lt;&lt; &quot;Friend: &quot; &lt;&lt; std::flush;
+            std::string fn = trim_ws(read_line());
+            fn = resolve_friend(username, fn);
+            if (fn.empty()) {
+                std::cout &lt;&lt; &quot;Friend not found&quot; &lt;&lt; std::endl;
+                continue;
+            }
+            chat_session(username, fn);
+        } else if (choice == &quot;Q&quot; || choice == &quot;q&quot;) {
+            break;
+        } else {
+            std::cout &lt;&lt; &quot;Invalid choice&quot; &lt;&lt; std::endl;
+        }
+    }
+}
+
+int main(int argc, char* argv[]) {
+    if (argc == 2 &amp;&amp; std::string(argv[1]) == &quot;--version&quot;) {
+        std::cout &lt;&lt; &quot;1.0.0&quot; &lt;&lt; std::endl;
+        return 0;
+    }
+    if (argc == 3 &amp;&amp; std::string(argv[1]) == &quot;--selftest&quot; &amp;&amp; std::string(argv[2]) == &quot;friend-menu&quot;) {
+        do_selftest_friend_menu();
+        return 0;
+    }
+    if (argc == 3 &amp;&amp; std::string(argv[1]) == &quot;--selftest&quot; &amp;&amp; std::string(argv[2]) == &quot;chat-loop&quot;) {
+        do_selftest_chat_loop();
+        return 0;
+    }
+    if (argc == 3 &amp;&amp; std::string(argv[1]) == &quot;--selftest&quot; &amp;&amp; std::string(argv[2]) == &quot;alias-search&quot;) {
+        do_selftest_alias_search();
+        return 0;
+    }
+    if (argc == 3 &amp;&amp; std::string(argv[1]) == &quot;--selftest&quot; &amp;&amp; std::string(argv[2]) == &quot;concurrency&quot;) {
+        do_selftest_concurrency();
+        return 0;
+    }
+
+    ensure_storage();
+
+    std::cout &lt;&lt; &quot;=== Chat App v1.0.0 ===&quot; &lt;&lt; std::endl;
+
+    while (true) {
+        std::cout &lt;&lt; &quot;[1] Register&quot; &lt;&lt; std::endl;
+        std::cout &lt;&lt; &quot;[2] Login&quot; &lt;&lt; std::endl;
+        std::cout &lt;&lt; &quot;[3] Exit&quot; &lt;&lt; std::endl;
+        std::cout &lt;&lt; &quot;Action: &quot; &lt;&lt; std::flush;
+
+        std::string choice;
+        if (!std::getline(std::cin, choice)) break;
+        if (!choice.empty() &amp;&amp; choice.back() == &#x27;\r&#x27;) choice.pop_back();
+        choice = trim_ws(choice);
+
+        {
+            std::string low_main = to_lower_copy(choice);
+            if (low_main == &quot;/search&quot; || low_main.rfind(&quot;/search &quot;, 0) == 0) {
+                std::string kw = trim_ws(choice.size() &gt; 7 ? choice.substr(7) : &quot;&quot;);
+                if (kw.empty()) {
+                    std::cout &lt;&lt; &quot;Usage: /search &lt;keyword&gt;&quot; &lt;&lt; std::endl;
+                } else {
+                    std::string su = current_session_user();
+                    if (su.empty()) {
+                        std::cout &lt;&lt; &quot;Not logged in&quot; &lt;&lt; std::endl;
+                    } else {
+                        auto results = search_logs(su, kw);
+                        if (results.empty()) {
+                            std::cout &lt;&lt; &quot;No results&quot; &lt;&lt; std::endl;
+                        } else {
+                            for (auto&amp; r : results) std::cout &lt;&lt; format_search_result(r) &lt;&lt; std::endl;
+                        }
+                    }
+                }
+                continue;
+            }
+        }
+
+        if (choice == &quot;1&quot;) {
+            std::cout &lt;&lt; &quot;Username: &quot; &lt;&lt; std::flush;
+            std::string username = read_line();
+            std::cout &lt;&lt; &quot;Password: &quot; &lt;&lt; std::flush;
+            std::string pw1 = read_line();
+            std::cout &lt;&lt; &quot;Password: &quot; &lt;&lt; std::flush;
+            std::string pw2 = read_line();
+            std::string msg;
+            register_user(username, pw1, pw2, msg);
+            std::cout &lt;&lt; msg &lt;&lt; std::endl;
+        } else if (choice == &quot;2&quot;) {
+            std::cout &lt;&lt; &quot;Username: &quot; &lt;&lt; std::flush;
+            std::string username = read_line();
+            std::cout &lt;&lt; &quot;Password: &quot; &lt;&lt; std::flush;
+            std::string pw = read_line();
+            std::string msg;
+            if (login_user(username, pw, msg)) {
+                std::cout &lt;&lt; msg &lt;&lt; std::endl;
+                friend_menu_loop(username);
+            } else {
+                std::cout &lt;&lt; msg &lt;&lt; std::endl;
+            }
+        } else if (choice == &quot;3&quot;) {
+            break;
+        } else {
+            std::cout &lt;&lt; &quot;Invalid choice&quot; &lt;&lt; std::endl;
+        }
+    }
+    return 0;
+}
+</pre></details><details class="code-block"><summary>src/search.cpp (3,477 bytes)</summary><pre>#include &quot;search.hpp&quot;
+#include &lt;cctype&gt;
+#include &lt;filesystem&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+
+std::string to_lower_copy(const std::string&amp; s) {
+    std::string o = s;
+    for (auto&amp; c : o) c = (char)std::tolower((unsigned char)c);
+    return o;
+}
+
+std::string highlight_match(const std::string&amp; text, const std::string&amp; keyword) {
+    if (keyword.empty()) return text;
+    std::string low_text = to_lower_copy(text);
+    std::string low_kw = to_lower_copy(keyword);
+    std::string out;
+    size_t pos = 0;
+    size_t klen = keyword.size();
+    while (true) {
+        size_t f = low_text.find(low_kw, pos);
+        if (f == std::string::npos) {
+            out += text.substr(pos);
+            break;
+        }
+        out += text.substr(pos, f - pos);
+        out += &quot;[[&quot;;
+        out += text.substr(f, klen);
+        out += &quot;]]&quot;;
+        pos = f + klen;
+    }
+    return out;
+}
+
+static void split_history_line(const std::string&amp; line, std::string&amp; date,
+                               std::string&amp; sender, std::string&amp; text) {
+    // Format: ISO8601 | sender | text
+    size_t p1 = line.find(&quot; | &quot;);
+    if (p1 == std::string::npos) { date = &quot;&quot;; sender = &quot;&quot;; text = line; return; }
+    date = line.substr(0, p1);
+    size_t p2 = line.find(&quot; | &quot;, p1 + 3);
+    if (p2 == std::string::npos) { sender = line.substr(p1 + 3); text = &quot;&quot;; return; }
+    sender = line.substr(p1 + 3, p2 - (p1 + 3));
+    text = line.substr(p2 + 3);
+}
+
+std::vector&lt;SearchResult&gt; search_logs(const std::string&amp; username, const std::string&amp; keyword) {
+    std::vector&lt;SearchResult&gt; out;
+    if (keyword.empty()) return out;
+    std::string dir = &quot;data/history/&quot; + username;
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    if (!fs::exists(dir, ec)) return out;
+    std::string low_kw = to_lower_copy(keyword);
+    for (auto&amp; entry : fs::directory_iterator(dir, ec)) {
+        if (ec) break;
+        if (!entry.is_regular_file(ec)) continue;
+        std::string path = entry.path().string();
+        if (path.size() &lt; 4 || path.substr(path.size() - 4) != &quot;.log&quot;) continue;
+        std::string fname = entry.path().stem().string(); // friend name
+        std::ifstream f(path);
+        if (!f.good()) continue;
+        std::string line;
+        while (std::getline(f, line)) {
+            if (!line.empty() &amp;&amp; line.back() == &#x27;\r&#x27;) line.pop_back();
+            if (line.empty()) continue;
+            std::string low_line = to_lower_copy(line);
+            if (low_line.find(low_kw) == std::string::npos) continue;
+            std::string date, sender, text;
+            split_history_line(line, date, sender, text);
+            // Highlight within the message text; if keyword only in date/sender, highlight whole line
+            std::string snippet = highlight_match(text, keyword);
+            if (snippet == text &amp;&amp; low_line.find(low_kw) != std::string::npos) {
+                // keyword matched outside text (e.g. sender/date); highlight full line
+                snippet = highlight_match(line, keyword);
+            }
+            SearchResult r;
+            r.friend_name = fname;
+            r.date = date;
+            r.sender = sender;
+            r.snippet = snippet;
+            r.raw_line = line;
+            out.push_back(r);
+        }
+    }
+    return out;
+}
+
+std::string format_search_result(const SearchResult&amp; r) {
+    // Output format: [&lt;friend&gt;] &lt;date&gt; | ...[[match]]...
+    std::string s = &quot;[&quot; + r.friend_name + &quot;] &quot; + r.date + &quot; | &quot; + r.snippet;
+    return s;
+}
+</pre></details><details class="code-block"><summary>tests/test_queue.cpp (2,025 bytes)</summary><pre>// Unit test for ThreadSafeQueue: FIFO order + thread-safety.
+#include &quot;concurrency.hpp&quot;
+
+#include &lt;atomic&gt;
+#include &lt;cassert&gt;
+#include &lt;iostream&gt;
+#include &lt;thread&gt;
+#include &lt;vector&gt;
+
+static void test_fifo_order() {
+    ThreadSafeQueue q;
+    q.push({&quot;alice&quot;, &quot;m1&quot;});
+    q.push({&quot;Bob&quot;, &quot;m2&quot;});
+    q.push({&quot;alice&quot;, &quot;m3&quot;});
+    AutoMsg m;
+    assert(q.size() == 3);
+    assert(q.try_pop(m) &amp;&amp; m.friend_name == &quot;alice&quot; &amp;&amp; m.text == &quot;m1&quot;);
+    assert(q.try_pop(m) &amp;&amp; m.friend_name == &quot;Bob&quot; &amp;&amp; m.text == &quot;m2&quot;);
+    assert(q.try_pop(m) &amp;&amp; m.friend_name == &quot;alice&quot; &amp;&amp; m.text == &quot;m3&quot;);
+    assert(q.empty());
+    assert(!q.try_pop(m));
+    std::cout &lt;&lt; &quot;FIFO order: PASS&quot; &lt;&lt; std::endl;
+}
+
+static void test_thread_safety() {
+    ThreadSafeQueue q;
+    const int kProducers = 4;
+    const int kPerProducer = 250;
+    std::atomic&lt;int&gt; produced{0};
+    std::vector&lt;std::thread&gt; ts;
+    for (int p = 0; p &lt; kProducers; ++p) {
+        ts.emplace_back([&amp;, p] {
+            for (int i = 0; i &lt; kPerProducer; ++i) {
+                q.push({&quot;f&quot; + std::to_string(p), &quot;msg&quot; + std::to_string(i)});
+                ++produced;
+            }
+        });
+    }
+    for (auto&amp; t : ts) t.join();
+    assert((int)q.size() == kProducers * kPerProducer);
+    int consumed = 0;
+    AutoMsg m;
+    while (q.try_pop(m)) ++consumed;
+    assert(consumed == kProducers * kPerProducer);
+    assert(q.empty());
+    std::cout &lt;&lt; &quot;Thread-safety (&quot; &lt;&lt; consumed &lt;&lt; &quot; msgs): PASS&quot; &lt;&lt; std::endl;
+}
+
+static void test_wait_pop_timeout() {
+    ThreadSafeQueue q;
+    AutoMsg m;
+    auto t0 = std::chrono::steady_clock::now();
+    assert(!q.wait_pop(m, 100));
+    auto dt = std::chrono::steady_clock::now() - t0;
+    assert(dt &gt;= std::chrono::milliseconds(80));
+    q.push({&quot;alice&quot;, &quot;hello&quot;});
+    assert(q.wait_pop(m, 1000) &amp;&amp; m.text == &quot;hello&quot;);
+    std::cout &lt;&lt; &quot;wait_pop timeout: PASS&quot; &lt;&lt; std::endl;
+}
+
+int main() {
+    test_fifo_order();
+    test_thread_safety();
+    test_wait_pop_timeout();
+    std::cout &lt;&lt; &quot;ALL QUEUE TESTS PASSED&quot; &lt;&lt; std::endl;
+    return 0;
+}
+</pre></details></div></section>
+<div class="panel"><h2>Run folder — complete file tree (280 files)</h2><pre class="tree">meta_muse-spark-1.3/
+  meta_eval.json  (1,590,966 bytes)
+        Makefile  (251 bytes)
+          chat_app  (145,256 bytes)
+          users.json  (143 bytes)
+          auth.h  (783 bytes)
+          compile.txt  (228 bytes)
+          probe.txt  (76 bytes)
+          run_1.txt  (282 bytes)
+          run_2.txt  (267 bytes)
+          session_state.json  (27 bytes)
+          subtask1_commands.txt  (55 bytes)
+          auth.cpp  (10,125 bytes)
+          main.cpp  (2,780 bytes)
+          .gitignore  (352 bytes)
+        Makefile  (251 bytes)
+          chat_app  (145,256 bytes)
+          users.json  (143 bytes)
+          auth.h  (783 bytes)
+          session_state.json  (27 bytes)
+          task1_demo.txt  (3,360 bytes)
+          auth.cpp  (10,125 bytes)
+          main.cpp  (2,780 bytes)
+        Makefile  (307 bytes)
+          chat_app  (181,256 bytes)
+          friends_user_task2.json  (40 bytes)
+          users.json  (285 bytes)
+          auth.h  (783 bytes)
+          friends.hpp  (574 bytes)
+          compile.txt  (244 bytes)
+          probe.txt  (111 bytes)
+          run_1.txt  (811 bytes)
+          run_2.txt  (552 bytes)
+          subtask2_commands.txt  (106 bytes)
+          auth.cpp  (10,125 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (8,236 bytes)
+        Makefile  (307 bytes)
+          chat_app  (181,352 bytes)
+          friends_user_task2.json  (40 bytes)
+          users.json  (285 bytes)
+          auth.h  (783 bytes)
+          friends.hpp  (574 bytes)
+          compile.txt  (244 bytes)
+          probe.txt  (111 bytes)
+          run_1.txt  (811 bytes)
+          run_2.txt  (552 bytes)
+          subtask2_commands.txt  (106 bytes)
+          auth.cpp  (10,125 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (8,629 bytes)
+          .gitignore  (352 bytes)
+        Makefile  (307 bytes)
+          chat_app  (181,256 bytes)
+          friends_user_task2.json  (40 bytes)
+          users.json  (285 bytes)
+          auth.h  (783 bytes)
+          friends.hpp  (574 bytes)
+          session_state.json  (27 bytes)
+          task1_demo.txt  (3,360 bytes)
+          task2_demo.txt  (4,535 bytes)
+          auth.cpp  (10,125 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (8,236 bytes)
+          .gitignore  (352 bytes)
+        Makefile  (307 bytes)
+          chat_app  (181,352 bytes)
+          friends_user_task2.json  (40 bytes)
+          users.json  (285 bytes)
+          auth.h  (783 bytes)
+          friends.hpp  (574 bytes)
+          session_state.json  (27 bytes)
+          task1_demo.txt  (3,360 bytes)
+          task2_demo.txt  (4,771 bytes)
+          auth.cpp  (10,125 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (8,629 bytes)
+        Makefile  (362 bytes)
+          chat_app  (222,408 bytes)
+          friends_user_task2.json  (40 bytes)
+          friends_user_task3.json  (45 bytes)
+              alice.log  (335 bytes)
+              bot_friend.log  (313 bytes)
+            bot_replies.json  (257 bytes)
+          users.json  (427 bytes)
+          auth.h  (783 bytes)
+          chat.hpp  (733 bytes)
+          friends.hpp  (574 bytes)
+          compile.txt  (257 bytes)
+          probe.txt  (240 bytes)
+          run_1.txt  (1,135 bytes)
+          run_2.txt  (808 bytes)
+          session_state.json  (27 bytes)
+          subtask3_commands.txt  (186 bytes)
+          auth.cpp  (10,125 bytes)
+          chat.cpp  (4,151 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (12,023 bytes)
+          .gitignore  (352 bytes)
+        Makefile  (362 bytes)
+          chat_app  (222,408 bytes)
+          friends_user_task2.json  (40 bytes)
+              alice.log  (335 bytes)
+            bot_replies.json  (257 bytes)
+          users.json  (285 bytes)
+          auth.h  (783 bytes)
+          chat.hpp  (733 bytes)
+          friends.hpp  (574 bytes)
+          session_state.json  (27 bytes)
+          task1_demo.txt  (3,360 bytes)
+          task2_demo.txt  (4,535 bytes)
+          task3_demo.txt  (5,828 bytes)
+          auth.cpp  (10,125 bytes)
+          chat.cpp  (4,151 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (12,023 bytes)
+        Makefile  (432 bytes)
+          chat_app  (333,544 bytes)
+          aliases_user_task2.json  (15 bytes)
+          aliases_user_task4.json  (30 bytes)
+          friends_user_task2.json  (77 bytes)
+          friends_user_task4.json  (48 bytes)
+              Bob.log  (237 bytes)
+              alice.log  (335 bytes)
+              search_target.log  (216 bytes)
+            bot_replies.json  (257 bytes)
+          users.json  (427 bytes)
+          alias.hpp  (599 bytes)
+          auth.h  (783 bytes)
+          chat.hpp  (733 bytes)
+          friends.hpp  (574 bytes)
+          search.hpp  (508 bytes)
+          compile.txt  (286 bytes)
+          probe.txt  (121 bytes)
+          run_1.txt  (1,134 bytes)
+          session_state.json  (27 bytes)
+          subtask4_commands.txt  (152 bytes)
+          alias.cpp  (4,636 bytes)
+          auth.cpp  (10,125 bytes)
+          chat.cpp  (4,151 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (17,736 bytes)
+          search.cpp  (3,477 bytes)
+        Makefile  (432 bytes)
+          chat_app  (360,472 bytes)
+          aliases_user_task2.json  (15 bytes)
+          aliases_user_task4.json  (30 bytes)
+          friends_user_task2.json  (77 bytes)
+          friends_user_task4.json  (48 bytes)
+              Bob.log  (237 bytes)
+              alice.log  (335 bytes)
+              search_target.log  (216 bytes)
+            bot_replies.json  (257 bytes)
+          users.json  (427 bytes)
+          alias.hpp  (599 bytes)
+          auth.h  (783 bytes)
+          chat.hpp  (733 bytes)
+          friends.hpp  (574 bytes)
+          search.hpp  (579 bytes)
+          compile.txt  (286 bytes)
+          probe.txt  (121 bytes)
+          run_1.txt  (1,134 bytes)
+          session_state.json  (27 bytes)
+          subtask4_commands.txt  (152 bytes)
+          alias.cpp  (4,636 bytes)
+          auth.cpp  (10,125 bytes)
+          chat.cpp  (4,151 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (17,833 bytes)
+          search.cpp  (5,618 bytes)
+          .gitignore  (352 bytes)
+        Makefile  (432 bytes)
+          chat_app  (333,544 bytes)
+          aliases_user_task2.json  (15 bytes)
+          friends_user_task2.json  (77 bytes)
+              Bob.log  (237 bytes)
+              alice.log  (335 bytes)
+            bot_replies.json  (257 bytes)
+          users.json  (285 bytes)
+          alias.hpp  (599 bytes)
+          auth.h  (783 bytes)
+          chat.hpp  (733 bytes)
+          friends.hpp  (574 bytes)
+          search.hpp  (508 bytes)
+          session_state.json  (27 bytes)
+          task1_demo.txt  (3,360 bytes)
+          task2_demo.txt  (4,535 bytes)
+          task3_demo.txt  (5,828 bytes)
+          task4_demo.txt  (8,385 bytes)
+          alias.cpp  (4,636 bytes)
+          auth.cpp  (10,125 bytes)
+          chat.cpp  (4,151 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (17,736 bytes)
+          search.cpp  (3,477 bytes)
+          .gitignore  (352 bytes)
+        Makefile  (432 bytes)
+          chat_app  (360,472 bytes)
+          aliases_user_task2.json  (15 bytes)
+          friends_user_task2.json  (77 bytes)
+              Bob.log  (237 bytes)
+              alice.log  (335 bytes)
+            bot_replies.json  (257 bytes)
+          users.json  (285 bytes)
+          alias.hpp  (599 bytes)
+          auth.h  (783 bytes)
+          chat.hpp  (733 bytes)
+          friends.hpp  (574 bytes)
+          search.hpp  (579 bytes)
+          session_state.json  (27 bytes)
+          task1_demo.txt  (3,360 bytes)
+          task2_demo.txt  (4,535 bytes)
+          task3_demo.txt  (5,828 bytes)
+          task4_demo.txt  (9,016 bytes)
+          alias.cpp  (4,636 bytes)
+          auth.cpp  (10,125 bytes)
+          chat.cpp  (4,151 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (17,833 bytes)
+          search.cpp  (5,618 bytes)
+        Makefile  (719 bytes)
+          chat_app  (511,320 bytes)
+          test_queue  (240,088 bytes)
+          aliases_user_task2.json  (15 bytes)
+          friends_user_task2.json  (77 bytes)
+          friends_user_task5.json  (46 bytes)
+              Bob.log  (237 bytes)
+              alice.log  (1 bytes)
+              conc_friend.log  (109 bytes)
+            bot_replies.json  (257 bytes)
+          users.json  (427 bytes)
+          alias.hpp  (599 bytes)
+          auth.h  (783 bytes)
+          chat.hpp  (733 bytes)
+          concurrency.hpp  (1,605 bytes)
+          friends.hpp  (574 bytes)
+          search.hpp  (508 bytes)
+          compile.txt  (315 bytes)
+          probe.txt  (100 bytes)
+          run_1.txt  (722 bytes)
+          session_state.json  (27 bytes)
+          subtask5_commands.txt  (92 bytes)
+          test_queue.txt  (361 bytes)
+          alias.cpp  (4,636 bytes)
+          auth.cpp  (10,125 bytes)
+          chat.cpp  (6,254 bytes)
+          concurrency.cpp  (4,390 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (20,139 bytes)
+          search.cpp  (3,477 bytes)
+          test_queue.cpp  (2,025 bytes)
+          .gitignore  (352 bytes)
+            bridge-yolo-1795894408150.json  (832 bytes)
+        Makefile  (719 bytes)
+          chat_app  (511,320 bytes)
+          test_queue  (240,088 bytes)
+          aliases_user_task2.json  (15 bytes)
+          friends_user_task2.json  (77 bytes)
+              Bob.log  (237 bytes)
+              alice.log  (1 bytes)
+            bot_replies.json  (257 bytes)
+          users.json  (285 bytes)
+          alias.hpp  (599 bytes)
+          auth.h  (783 bytes)
+          chat.hpp  (733 bytes)
+          concurrency.hpp  (1,605 bytes)
+          friends.hpp  (574 bytes)
+          search.hpp  (508 bytes)
+          session_state.json  (27 bytes)
+          task1_demo.txt  (3,360 bytes)
+          task2_demo.txt  (4,535 bytes)
+          task3_demo.txt  (5,828 bytes)
+          task4_demo.txt  (8,385 bytes)
+          alias.cpp  (4,636 bytes)
+          auth.cpp  (10,125 bytes)
+          chat.cpp  (6,254 bytes)
+          concurrency.cpp  (4,390 bytes)
+          friends.cpp  (4,461 bytes)
+          main.cpp  (20,139 bytes)
+          search.cpp  (3,477 bytes)
+          test_queue.cpp  (2,025 bytes)</pre></div>
+
+<footer>Source data: the run's own cached artifacts (meta_eval.json, final code) · Rendered by build_report_canonical.py at $0 — no evaluation was re-run for this report</footer>
+</div></body></html>

@@ -1,0 +1,8 @@
+1493 ../meta_eval.json
+292891 ../workspace/equation.parquet
+170 ../workspace/analysis.py
+783 ../workspace/equation.py
+1129 ../workspace/evaluate_equation.py
+234 ../workspace/subtask1_result.json
+310994 ../.sii/conversation_logs/readable_bridge-yolo-1795905703596_training.json
+352 ../.sii/.gitignore

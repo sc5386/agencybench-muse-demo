@@ -1,0 +1,205 @@
+diff --git a/.github/workflows/openai.yml b/.github/workflows/openai.yml
+index 0a678fd9e..339c36527 100644
+--- a/.github/workflows/openai.yml
++++ b/.github/workflows/openai.yml
+@@ -56,6 +56,10 @@ jobs:
+       - name: Install packages for Teachable when needed
+         run: |
+           pip install -e .[teachable]
++      - name: Install packages for RetrieveChat with QDrant when needed
++        if: matrix.python-version == '3.9'
++        run: |
++          pip install qdrant_client[fastembed]
+       - name: Coverage
+         if: matrix.python-version == '3.9'
+         env:
+diff --git a/autogen/agentchat/contrib/retrieve_user_proxy_agent.py b/autogen/agentchat/contrib/retrieve_user_proxy_agent.py
+index 40a146e93..3ca7a3bab 100644
+--- a/autogen/agentchat/contrib/retrieve_user_proxy_agent.py
++++ b/autogen/agentchat/contrib/retrieve_user_proxy_agent.py
+@@ -361,7 +361,7 @@ class RetrieveUserProxyAgent(UserProxyAgent):
+         """
+         if not self._collection or self._get_or_create:
+             print("Trying to create collection.")
+-            create_vector_db_from_dir(
++            self._client = create_vector_db_from_dir(
+                 dir_path=self._docs_path,
+                 max_tokens=self._chunk_token_size,
+                 client=self._client,
+diff --git a/autogen/retrieve_utils.py b/autogen/retrieve_utils.py
+index c660fa85d..0b47b6fe0 100644
+--- a/autogen/retrieve_utils.py
++++ b/autogen/retrieve_utils.py
+@@ -5,7 +5,11 @@ from urllib.parse import urlparse
+ import glob
+ import tiktoken
+ import chromadb
+-from chromadb.api import API
++
++if chromadb.__version__ < "0.4.15":
++    from chromadb.api import API
++else:
++    from chromadb.api import ClientAPI as API
+ from chromadb.api.types import QueryResult
+ import chromadb.utils.embedding_functions as ef
+ import logging
+@@ -254,7 +258,10 @@ def get_files_from_dir(dir_path: Union[str, List[str]], types: list = TEXT_FORMA
+ def get_file_from_url(url: str, save_path: str = None):
+     """Download a file from a URL."""
+     if save_path is None:
++        os.makedirs("/tmp/chromadb", exist_ok=True)
+         save_path = os.path.join("/tmp/chromadb", os.path.basename(url))
++    else:
++        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+     with requests.get(url, stream=True) as r:
+         r.raise_for_status()
+         with open(save_path, "wb") as f:
+@@ -284,7 +291,7 @@ def create_vector_db_from_dir(
+     embedding_model: str = "all-MiniLM-L6-v2",
+     embedding_function: Callable = None,
+     custom_text_split_function: Callable = None,
+-):
++) -> API:
+     """Create a vector db from all the files in a given directory, the directory can also be a single file or a url to
+         a single file. We support chromadb compatible APIs to create the vector db, this function is not required if
+         you prepared your own vector db.
+@@ -304,6 +311,9 @@ def create_vector_db_from_dir(
+         embedding_function (Optional, Callable): the embedding function to use. Default is None, SentenceTransformer with
+             the given `embedding_model` will be used. If you want to use OpenAI, Cohere, HuggingFace or other embedding
+             functions, you can pass it here, follow the examples in `https://docs.trychroma.com/embeddings`.
++
++    Returns:
++        API: the chromadb client.
+     """
+     if client is None:
+         client = chromadb.PersistentClient(path=db_path)
+@@ -341,6 +351,7 @@ def create_vector_db_from_dir(
+             )
+     except ValueError as e:
+         logger.warning(f"{e}")
++    return client
+ 
+ 
+ def query_vector_db(
+diff --git a/notebook/agentchat_RetrieveChat.ipynb b/notebook/agentchat_RetrieveChat.ipynb
+index bfdb43b9d..36605e521 100644
+--- a/notebook/agentchat_RetrieveChat.ipynb
++++ b/notebook/agentchat_RetrieveChat.ipynb
+@@ -194,8 +194,13 @@
+     "\n",
+     "# 2. create the RetrieveUserProxyAgent instance named \"ragproxyagent\"\n",
+     "# By default, the human_input_mode is \"ALWAYS\", which means the agent will ask for human input at every step. We set it to \"NEVER\" here.\n",
+-    "# `docs_path` is the path to the docs directory. By default, it is set to \"./docs\". Here we generated the documentations from FLAML's docstrings.\n",
+-    "# Navigate to the website folder and run `pydoc-markdown` and it will generate folder `reference` under `website/docs`.\n",
++    "# `docs_path` is the path to the docs directory. It can also be the path to a single file, or the url to a single file. By default, \n",
++    "# it is set to None, which works only if the collection is already created.\n",
++    "# \n",
++    "# Here we generated the documentations from FLAML's docstrings. Not needed if you just want to try this notebook but not to reproduce the\n",
++    "# outputs. Clone the FLAML (https://github.com/microsoft/FLAML) repo and navigate to its website folder. Pip install and run `pydoc-markdown`\n",
++    "# and it will generate folder `reference` under `website/docs`.\n",
++    "#\n",
+     "# `task` indicates the kind of task we're working on. In this example, it's a `code` task.\n",
+     "# `chunk_token_size` is the chunk token size for the retrieve chat. By default, it is set to `max_tokens * 0.6`, here we set it to 2000.\n",
+     "ragproxyagent = RetrieveUserProxyAgent(\n",
+@@ -204,11 +209,12 @@
+     "    max_consecutive_auto_reply=10,\n",
+     "    retrieve_config={\n",
+     "        \"task\": \"code\",\n",
+-    "        \"docs_path\": \"../website/docs/reference\",\n",
++    "        \"docs_path\": \"~/code/FLAML/website/docs/reference\",  # change this to your own path, such as https://raw.githubusercontent.com/microsoft/autogen/main/README.md\n",
+     "        \"chunk_token_size\": 2000,\n",
+     "        \"model\": config_list[0][\"model\"],\n",
+     "        \"client\": chromadb.PersistentClient(path=\"/tmp/chromadb\"),\n",
+     "        \"embedding_model\": \"all-mpnet-base-v2\",\n",
++    "        \"get_or_create\": False,  # set to True if you want to recreate the collection\n",
+     "    },\n",
+     ")"
+    ]
+diff --git a/setup.py b/setup.py
+index b5f846984..891eaba17 100644
+--- a/setup.py
++++ b/setup.py
+@@ -53,6 +53,7 @@ setuptools.setup(
+             "sympy",
+             "tiktoken",
+             "wolframalpha",
++            "qdrant_client[fastembed]",
+         ],
+         "blendsearch": ["flaml[blendsearch]"],
+         "mathchat": ["sympy", "pydantic==1.10.9", "wolframalpha"],
+diff --git a/website/docs/Examples/AutoGen-AgentChat.md b/website/docs/Examples/AutoGen-AgentChat.md
+index 5e5af4b6e..a9a813ae6 100644
+--- a/website/docs/Examples/AutoGen-AgentChat.md
++++ b/website/docs/Examples/AutoGen-AgentChat.md
+@@ -5,11 +5,13 @@ Please find documentation about this feature [here](/docs/Use-Cases/agent_chat).
+ 
+ Links to notebook examples:
+ 
++
+ 1. **Code Generation, Execution, and Debugging**
+ 
+    - Automated Task Solving with Code Generation, Execution & Debugging - [View Notebook](https://github.com/microsoft/autogen/blob/main/notebook/agentchat_auto_feedback_from_code_execution.ipynb)
+    - Auto Code Generation, Execution, Debugging and Human Feedback - [View Notebook](https://github.com/microsoft/autogen/blob/main/notebook/agentchat_human_feedback.ipynb)
+    - Automated Code Generation and Question Answering with Retrieval Augmented Agents - [View Notebook](https://github.com/microsoft/autogen/blob/main/notebook/agentchat_RetrieveChat.ipynb)
++   - Automated Code Generation and Question Answering with [Qdrant](https://qdrant.tech/) based Retrieval Augmented Agents - [View Notebook](https://github.com/microsoft/autogen/blob/main/notebook/agentchat_qdrant_RetrieveChat.ipynb)
+ 
+ 2. **Multi-Agent Collaboration (>3 Agents)**
+ 
+@@ -23,6 +25,7 @@ Links to notebook examples:
+ 
+    - Automated Chess Game Playing & Chitchatting by GPT-4 Agents - [View Notebook](https://github.com/microsoft/autogen/blob/main/notebook/agentchat_chess.ipynb)
+    - Automated Continual Learning from New Data - [View Notebook](https://github.com/microsoft/autogen/blob/main/notebook/agentchat_stream.ipynb)
++   - [OptiGuide](https://github.com/microsoft/optiguide) - Large Language Models for Supply Chain Optimization.
+ 
+ 4. **Tool Use**
+ 
+diff --git a/website/docs/Installation.md b/website/docs/Installation.md
+index 9d064d4ab..2cacceda2 100644
+--- a/website/docs/Installation.md
++++ b/website/docs/Installation.md
+@@ -4,17 +4,31 @@
+ 
+ When not using a docker container, we recommend using a virtual environment to install AutoGen. This will ensure that the dependencies for AutoGen are isolated from the rest of your system.
+ 
++### Option 1: venv
++
+ You can create a virtual environment with `venv` as below:
+ ```bash
+-python3 -m venv autogen
+-source autogen/bin/activate
++python3 -m venv pyautogen
++source pyautogen/bin/activate
+ ```
+ 
++The following command will deactivate the current `venv` environment:
++```bash
++deactivate
++```
++
++### Option 2: conda
++
+ Another option is with `Conda`, Conda works better at solving dependency conflicts than pip. You can install it by following [this doc](https://docs.conda.io/projects/conda/en/stable/user-guide/install/index.html),
+ and then create a virtual environment as below:
+ ```bash
+-conda create -n autogen python=3.10  # python 3.10 is recommended as it's stable and not too old
+-conda activate autogen
++conda create -n pyautogen python=3.10  # python 3.10 is recommended as it's stable and not too old
++conda activate pyautogen
++```
++
++The following command will deactivate the current `conda` environment:
++```bash
++conda deactivate
+ ```
+ 
+ Now, you're ready to install AutoGen in the virtual environment you've just created.
+@@ -26,6 +40,9 @@ AutoGen requires **Python version >= 3.8**. It can be installed from pip:
+ ```bash
+ pip install pyautogen
+ ```
++
++`pyautogen<0.2` requires `openai<1`. Starting from pyautogen v0.2, `openai>=1` is required.
++
+ <!--
+ or conda:
+ ```

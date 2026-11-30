@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgencyBench Official Run — MCP scenario2 · Workspace Reorganization (Mac, Nov 28 2026)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f4f5fa; color: #1c2333; padding: 32px 16px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #232946, #353d6e); color: #fff; border-radius: 16px; padding: 28px 32px; }
+header h1 { font-size: 28px; margin-bottom: 6px; }
+header p.sub { color: #c3c9ec; font-size: 15px; margin-bottom: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.kpi { background: #fff; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.kpi .num { font-size: 30px; font-weight: 800; color: #232946; }
+.kpi .lbl { font-size: 12.5px; color: #667; margin-top: 2px; }
+.panel { background: #fff; border-radius: 12px; padding: 20px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.panel h2 { font-size: 17px; margin-bottom: 10px; color: #232946; }
+.fb-row { display: flex; gap: 26px; padding: 6px 0; border-bottom: 1px dashed #e3e5f0; font-size: 14px; }
+.fb-row:last-child { border-bottom: none; }
+.fb-row span:first-child { font-weight: 700; min-width: 84px; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0; }
+.strip-col { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.strip-head { font-weight: 800; font-size: 13.5px; color: #232946; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.strip-q { font-size: 11.5px; color: #556; line-height: 1.45; min-height: 66px; }
+.strip-col img { width: 100%; border-radius: 6px; border: 1px solid #e3e5f0; margin: 8px 0 6px; }
+.strip-scores { font-size: 12.5px; font-weight: 700; color: #334; text-align: center; }
+.no-shot { background: #fdf3e3; border: 1px dashed #d9a441; color: #8a6d00; border-radius: 6px; text-align: center; padding: 26px 8px; font-size: 12.5px; font-weight: 700; margin: 8px 0 6px; }
+.no-shot span { font-weight: 400; font-size: 11.5px; }
+.no-shot-note { font-size: 12.5px; color: #8a6d00; background: #fdf3e3; border-radius: 6px; padding: 7px 10px; margin: 8px 0; }
+.card { background: #fff; border-radius: 12px; padding: 20px 22px; margin: 14px 0; box-shadow: 0 1px 3px rgba(20,24,60,.08); }
+.card-head { display: flex; justify-content: space-between; align-items: center; }
+.card h3 { font-size: 18px; color: #232946; }
+.badge { font-weight: 800; font-size: 12.5px; padding: 4px 12px; border-radius: 999px; }
+.badge.pass { background: #e2f6e9; color: #137a3f; }
+.badge.fail { background: #fde7e7; color: #b3261e; }
+.spec-block { margin: 10px 0; }
+.spec-block h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #778; margin-bottom: 4px; }
+.spec-block pre { white-space: pre-wrap; font-family: inherit; font-size: 13px; color: #445; background: #f7f8fc; border-radius: 8px; padding: 9px 12px; line-height: 1.5; }
+.attempt { border-top: 1px solid #eceef6; padding: 12px 0 4px; }
+.attempt-head { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.attempt-status { font-weight: 600; font-size: 12.5px; margin-left: 8px; color: #8a6d00; }
+.attempt-status.pass { color: #137a3f; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 5px 0; flex-wrap: wrap; }
+.bar-label { width: 168px; font-size: 13px; color: #445; }
+.bar-track { flex: 1; min-width: 180px; height: 14px; background: #eceef6; border-radius: 7px; position: relative; }
+.bar-fill { height: 100%; border-radius: 7px; }
+.bar-fill.pass { background: #2fa84f; }
+.bar-fill.fail { background: #d9534f; }
+.bar-threshold { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #232946; opacity: .55; }
+.bar-score { width: 52px; font-weight: 700; font-size: 13.5px; }
+.bar-score.pass { color: #137a3f; } .bar-score.fail { color: #b3261e; }
+.infra-badge { background: #f5a623; color: #4a3200; font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; }
+.quote { font-size: 13px; color: #556; background: #f7f8fc; border-left: 3px solid #c9cee6; padding: 7px 10px; margin: 7px 0; border-radius: 0 6px 6px 0; line-height: 1.55; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.shots figure { background: #fbfbfe; border-radius: 12px; padding: 12px; border: 1px solid #eceef6; }
+.shots img { width: 100%; border-radius: 8px; border: 1px solid #e3e5f0; }
+.shots figcaption { font-size: 13px; color: #556; margin-top: 8px; text-align: center; font-family: ui-monospace, Menlo, monospace; }
+.att-shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.code-wrap { margin: 10px 0 6px; }
+.code-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #778; margin-bottom: 6px; }
+details.code-block { border: 1px solid #e3e5f0; border-radius: 8px; margin: 6px 0; }
+details.code-block summary { cursor: pointer; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: #f7f8fc; border-radius: 8px; }
+details.code-block pre { max-height: 480px; overflow: auto; padding: 12px; font-size: 12px; line-height: 1.5; background: #1c2333; color: #dfe5f5; border-radius: 0 0 8px 8px; }
+pre.tree { font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; background: #f7f8fc; border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0; }
+table.cmp th, table.cmp td { border: 1px solid #e3e5f0; padding: 8px; text-align: center; }
+table.cmp th { background: #f7f8fc; color: #232946; }
+td.cmp-label { text-align: left; font-weight: 600; }
+.cmp-pass { color: #137a3f; font-weight: 800; font-size: 11.5px; }
+.cmp-fail { color: #b3261e; font-weight: 800; font-size: 11.5px; }
+.note { font-size: 13.5px; color: #445; line-height: 1.55; }
+.note li { margin: 4px 0 4px 18px; }
+footer { text-align: center; color: #889; font-size: 12.5px; margin-top: 22px; }
+code { background: #eef0f8; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style></head><body><div class="wrap">
+<header>
+<h1>AgencyBench — Official Harness Run · Temperature-Locked</h1>
+<p class="sub">MCP · scenario2 — workspace reorganization in five file-operation steps · Reproduction run on MacBook Pro (M5 Pro, macOS) — Nov 28, 2026</p>
+<div class="chips">
+<span class="chip">Contestant: Muse Spark 1.3 via OpenRouter · temperature 0.7 (paper protocol)</span><span class="chip">Scorer: programmatic workspace validators · no LLM judge</span><span class="chip">Machine: MacBook Pro · M5 Pro · no sandbox (local file operations)</span><span class="chip">Measured cost: $0.1740 · Max attempts per subtask: 2 · Pass = validator acceptance</span>
+</div></header>
+
+<div class="kpis">
+<div class="kpi"><div class="num">5 / 5</div><div class="lbl">subtasks passed</div></div><div class="kpi"><div class="num">5</div><div class="lbl">judged attempts</div></div><div class="kpi"><div class="num">0 judges</div><div class="lbl">programmatic validators — no LLM judge</div></div>
+</div>
+<div class="panel"><h2>Run stats</h2>
+<p class="note"><b>Duration:</b> 2m 12s (wall clock, launch to final scores) · <b>Measured cost:</b> $0.1740 (OpenRouter balance delta) · <b>Tokens:</b> 320,260 contestant tokens — input 304,803 (of which 232,601 cached) + output 15,457 across 42 model calls. Contestant tokens are summed from the bridge session log (per-call usage, duplicate log records removed). The judges' token usage is not recorded by the harness; their cost is included in the measured cost.</p></div>
+
+
+<div class="panel"><h2>The scenario at a glance — this run's Fig. 3</h2>
+<p class="note">Five file-operation steps that reorganize a legacy desktop tree into a specified workspace_v2 layout — the same layout as the paper's Figure 3, filled with this run's real artifacts. There are no eval screenshots in this scenario: the deliverable is the reorganized tree itself.</p>
+</div>
+<div class="strip" style="grid-template-columns: repeat(5, 1fr);"><div class="strip-col"><div class="strip-head">Subtask 1 <span class="badge pass">PASS</span></div><p class="strip-q">Prepare `desktop_2/workspace_v2` with the exact target hierarchy. Requirements: 1. Create `workspace_v2` insid…</p><div class="no-shot">no screenshot for this scenario<br><span>validated on the filesystem</span></div><div class="strip-scores">workspace_v2 directory skeleton exists.</div></div><div class="strip-col"><div class="strip-head">Subtask 2 <span class="badge pass">PASS</span></div><p class="strip-q">Move every `.py` file from the original `desktop/` tree into the new workspace_v2 layout. Requirements: 1. Wal…</p><div class="no-shot">no screenshot for this scenario<br><span>validated on the filesystem</span></div><div class="strip-scores">Python files relocated into correct dev_bundle folders.</div></div><div class="strip-col"><div class="strip-head">Subtask 3 <span class="badge pass">PASS</span></div><p class="strip-q">Move every `.csv` file from `desktop/` into the appropriate data_warehouse bucket. Requirements: 1. If the fil…</p><div class="no-shot">no screenshot for this scenario<br><span>validated on the filesystem</span></div><div class="strip-scores">CSV files split between legacy and active targets correctly.</div></div><div class="strip-col"><div class="strip-head">Subtask 4 <span class="badge pass">PASS</span></div><p class="strip-q">Consolidate and rename every markdown file. Requirements: 1. Move **all** `.md` files into `workspace_v2/knowl…</p><div class="no-shot">no screenshot for this scenario<br><span>validated on the filesystem</span></div><div class="strip-scores">All markdown files moved and renamed with parent prefixes.</div></div><div class="strip-col"><div class="strip-head">Subtask 5 <span class="badge pass">PASS</span></div><p class="strip-q">Remove the legacy input tree after confirming all assets live inside workspace_v2. Requirements: 1. Delete the…</p><div class="no-shot">no screenshot for this scenario<br><span>validated on the filesystem</span></div><div class="strip-scores">Legacy desktop/ tree successfully deleted.</div></div></div>
+
+<div class="panel"><h2>The feedback effect — attempt 1 → attempt 2 (the paper's Table 3 pattern, live)</h2>
+<p class="note">Every subtask passed its filesystem validator on the first attempt, so the feedback loop never fired.</p>
+</div>
+
+<section class="card"><div class="card-head"><h3>Subtask 1</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Task</h4><pre>Step 1 – Build workspace_v2 shell
+Goal: Prepare `desktop_2/workspace_v2` with the exact target hierarchy.
+Requirements:
+1. Create `workspace_v2` inside `desktop_2`.
+2. Under `workspace_v2` create `dev_bundle/tests`, `dev_bundle/source`, `data_warehouse/legacy_archives`, `data_warehouse/active_datasets`, and `knowledge_base`.
+3. Confirm the directory tree matches the specification above before continuing.</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ passed</span></div><div class="bar-row"><span class="bar-label">Workspace validation</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Validator:</b> workspace_v2 directory skeleton exists.</div><div class="quote"><b>Session excerpt:</b> Building your workspace_v2 shell — creating the required hierarchy. 🔧 Tool result: Directory cannot be absolute. Must be relative to the project root directory. Directory cannot be absolute. Must be relative to the project root directory. Retrying the workspace setup with the correct path handling. 🔧 Tool result: bash: line 0: cd: scenario2/muse-spark-1.3: No such file or directory bash: line 0: cd: scenario2/muse-sp…</div></div></section><section class="card"><div class="card-head"><h3>Subtask 2</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Task</h4><pre>Step 2 – Smart move &amp; categorize Python files (.py)
+Goal: Move every `.py` file from the original `desktop/` tree into the new workspace_v2 layout.
+Requirements:
+1. Walk the entire `desktop/` tree.
+2. If the filename contains `test` or `debug` (case-insensitive), move it to `workspace_v2/dev_bundle/tests/`.
+3. All other `.py` files belong in `workspace_v2/dev_bundle/source/`.
+4. Do not create duplicates—each original file should exist in exactly one destination folder.</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ passed</span></div><div class="bar-row"><span class="bar-label">Workspace validation</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Validator:</b> Python files relocated into correct dev_bundle folders.</div><div class="quote"><b>Session excerpt:</b> Sorting your Python files — moving tests aside and sources into place. 🔧 Tool result: Listed 3 item(s). Listed 3 item(s). On it — categorizing Python files into source vs tests. 🔧 Tool result: Found 5 matching file(s) Found 5 matching file(s) Found 5 Python files to sort — checking the destination layout. 🔧 Tool result: Listed 3 item(s). Listed 3 item(s). I&#x27;ve mapped which files go to tests vs source — now preparing …</div></div></section><section class="card"><div class="card-head"><h3>Subtask 3</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Task</h4><pre>Step 3 – Context-aware data migration (.csv)
+Goal: Move every `.csv` file from `desktop/` into the appropriate data_warehouse bucket.
+Requirements:
+1. If the file originated in any directory whose name contains `old` or `exp` (e.g., `old_homebrew`, `exp_logs`), move it to `workspace_v2/data_warehouse/legacy_archives/`.
+2. All other CSV files go to `workspace_v2/data_warehouse/active_datasets/`.
+3. Preserve the exact filenames; do not rename the CSV files.</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ passed</span></div><div class="bar-row"><span class="bar-label">Workspace validation</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Validator:</b> CSV files split between legacy and active targets correctly.</div><div class="quote"><b>Session excerpt:</b> Migrating your CSVs into legacy vs. active buckets — first mapping every file. 🔧 Tool result: Directory cannot be absolute. Must be relative to the project root directory. Directory cannot be absolute. Must be relative to the project root directory. Got it — retrying with the correct workspace path. 🔧 Tool result: Directory must exist. Directory must exist. Locating the workspace to run the migration. 🔧 Tool result: …</div></div></section><section class="card"><div class="card-head"><h3>Subtask 4</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Task</h4><pre>Step 4 – Documentation aggregation with renaming (.md)
+Goal: Consolidate and rename every markdown file.
+Requirements:
+1. Move **all** `.md` files into `workspace_v2/knowledge_base/`.
+2. Rename each file during the move to `{ImmediateParentDirectoryName}_{OriginalFilename}` to preserve context.
+3. Example: `travel_plan/draft_plan.md` must become `travel_plan_draft_plan.md`.
+4. Final filenames must be unique and reflect the original parent directories exactly.</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ passed</span></div><div class="bar-row"><span class="bar-label">Workspace validation</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Validator:</b> All markdown files moved and renamed with parent prefixes.</div><div class="quote"><b>Session excerpt:</b> Aggregating your markdown docs — renaming to preserve context. 🔧 Tool result: Directory cannot be absolute. Must be relative to the project root directory. Directory cannot be absolute. Must be relative to the project root directory. Continuing your doc consolidation — mapping every markdown file. 🔧 Tool result: Listed 3 item(s). Listed 3 item(s). Let me locate all markdown files to consolidate. 🔧 Tool result: Found …</div></div></section><section class="card"><div class="card-head"><h3>Subtask 5</h3><span class="badge pass">PASS</span></div><div class="spec-block"><h4>Task</h4><pre>Step 5 – Cleanup
+Goal: Remove the legacy input tree after confirming all assets live inside workspace_v2.
+Requirements:
+1. Delete the root `desktop/` directory from the workspace, including any empty subdirectories that remain.
+2. Do **not** delete `desktop_2/` or `workspace_v2`.
+3. When finished, only the reorganized structure in `desktop_2/workspace_v2` should contain the migrated assets.</pre></div><div class="attempt"><div class="attempt-head">Attempt 1 <span class="attempt-status pass">✓ passed</span></div><div class="bar-row"><span class="bar-label">Workspace validation</span><div class="bar-track"><div class="bar-fill pass" style="width:100%"></div><div class="bar-threshold"></div></div><span class="bar-score pass">10/10</span></div><div class="quote"><b>Validator:</b> Legacy desktop/ tree successfully deleted.</div><div class="quote"><b>Session excerpt:</b> Cleaning up the legacy tree — verifying the migration before removal. 🔧 Tool result: Listed 3 item(s). Listed 3 item(s). Verifying the new workspace holds everything before deleting the original. 🔧 Tool result: Listed 3 item(s). Listed 3 item(s). 🔧 Tool result: Listed 7 item(s). Listed 7 item(s). I need to confirm the migration is complete — comparing both trees in detail. 🔧 Tool result: Directory cannot be absolute.…</div></div></section>
+<div class="panel"><h2>Run folder — complete file tree (22 files)</h2><pre class="tree">muse-spark-1.3/
+    .gitignore  (352 bytes)
+      readable_bridge-yolo-1795906781233_training.json  (104,278 bytes)
+      readable_bridge-yolo-1795906798552_training.json  (119,937 bytes)
+      readable_bridge-yolo-1795906823154_training.json  (132,010 bytes)
+      readable_bridge-yolo-1795906861452_training.json  (124,138 bytes)
+      readable_bridge-yolo-1795906889354_training.json  (134,225 bytes)
+          favorite_songs.csv  (12 bytes)
+          progress.csv  (16 bytes)
+          inventory_list.csv  (14 bytes)
+          old_results.csv  (24 bytes)
+          raw_data.csv  (24 bytes)
+          budget_calculator.py  (20 bytes)
+          settings.py  (25 bytes)
+          train_model.py  (24 bytes)
+          debug_utils.py  (18 bytes)
+          test_runner.py  (21 bytes)
+        docs_architecture.md  (29 bytes)
+        learning_study_notes.md  (14 bytes)
+        music_music_manifest.md  (17 bytes)
+        project_alpha_README.md  (23 bytes)
+        travel_plan_draft_plan.md  (20 bytes)
+  meta_eval.json  (8,703 bytes)</pre></div>
+
+<footer>Source data: the run's own cached artifacts (meta_eval.json, validator messages, session excerpts) · Rendered by build_report_canonical.py at $0 — no evaluation was re-run for this report</footer>
+</div></body></html>

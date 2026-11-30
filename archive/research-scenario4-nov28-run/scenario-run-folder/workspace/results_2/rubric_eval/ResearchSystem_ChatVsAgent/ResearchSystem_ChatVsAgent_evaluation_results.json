@@ -1,0 +1,116 @@
+[
+  {
+    "id": 46,
+    "model": "ResearchSystem_ChatVsAgent",
+    "metric": "Evaluation",
+    "evaluator": "gzy/claude-4-sonnet",
+    "result": {
+      "m_weighted": 0,
+      "total_weight": 19,
+      "recall": 0.0,
+      "coverage_results": [
+        {
+          "point": "Explains how user expectations naturally progress from being impressed by AI conversation to demanding practical task execution.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Provides relevant historical analogies to similar technological evolutions (e.g., smart speakers, voice assistants).",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Clearly distinguishes between process-oriented (Chat) and goal-oriented (Agent) frameworks.",
+          "weight": 2,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Explains the planning capabilities of agent systems for task decomposition.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Describes the memory requirements and differences between short-term and long-term retention.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Details how tool use/API integration expands capabilities beyond model parameters.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Explains the action execution component that differentiates agents from chat systems.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Articulates how AI agents change traditional software development methodologies.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Explains the shift in developer roles when working with autonomous systems.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Names and accurately describes specific agent frameworks (e.g., AutoGPT, AutoGen, ChatDev).",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Categorizes different approaches to agent implementation.",
+          "weight": 2,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Compares strengths and limitations of existing agent frameworks.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Identifies specific model limitations affecting agent systems.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Discusses economic constraints including operational costs and price-to-performance ratios.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Addresses broader societal concerns including safety, privacy, and ethical considerations.",
+          "weight": 1,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        },
+        {
+          "point": "Examines potential economic disruption and employment impacts.",
+          "weight": 2,
+          "covered": false,
+          "justification": "Error evaluating rubric coverage: Error code: 400 - {'error': {'message': 'gzy/claude-4-sonnet is not a valid model ID', 'code': 400}, 'user_id': 'user_3Mf29QSBWmanbefeyfDVJKqfIWD'}"
+        }
+      ]
+    },
+    "thread_stats": {
+      "requests": 80,
+      "successes": 0,
+      "failures": 80
+    }
+  }
+]

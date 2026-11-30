@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gomoku — Launch</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button id="start-btn" type="button">Start Match</button>
+<button id="toggle-diagnostics" type="button" aria-controls="diagnostics">Diagnostics</button>
+<div id="winner-banner" aria-live="polite"></div>
+<div id="scoreboard" aria-label="Scoreboard"><span>Black wins: <span class="black-wins">0</span></span><span>White wins: <span class="white-wins">0</span></span><span>Draws: <span class="draws">0</span></span></div>
+<div id="board-wrap">
+<div id="board" role="grid" aria-label="Gomoku board"></div>
+<div id="legend" aria-label="Stone legend"><span class="legend-item"><span class="stone stone-black"></span><span>Black — first player</span></span><span class="legend-item"><span class="stone stone-white"></span><span>White — second player</span></span></div>
+<div id="status-bar">Black to move</div>
+<div id="controls"><button type="button" data-action="undo">Undo</button><button type="button" data-action="redo">Redo</button><button type="button" data-action="replay">Replay</button></div>
+<div id="persistence"><div class="persist-row"><button type="button" id="save-game">Save Game</button><button type="button" id="load-game">Load Game</button><button type="button" id="reset-match">Reset Match</button></div><textarea id="state-json" readonly placeholder="Saved state JSON"></textarea></div>
+</div>
+<aside id="diagnostics" aria-label="Diagnostics panel">
+<h2>Diagnostics</h2>
+<div class="diag-line">Depth: <span id="diag-depth">0</span></div>
+<div class="diag-line">Total moves: <span id="diag-moves">0</span></div>
+<div class="diag-line">Elapsed: <span id="diag-elapsed">0</span> ms</div>
+<table>
+<thead><tr><th>Metric</th><th>Value</th></tr></thead>
+<tbody id="diag-body">
+<tr><td>depth</td><td id="diag-v-depth">0</td></tr>
+<tr><td>elapsedMs</td><td id="diag-v-elapsed">0</td></tr>
+<tr><td>nodes</td><td id="diag-v-nodes">0</td></tr>
+<tr><td>topLines</td><td id="diag-v-toplines">[]</td></tr>
+</tbody>
+</table>
+<ul id="diag-stats"></ul>
+<div class="scenario-controls">
+<label for="scenario-select">Scenario</label>
+<select id="scenario-select"><option value="0">0 — Horizontal five</option><option value="1">1 — Vertical five</option></select>
+<button type="button" id="scenario-load-btn">Load Scenario</button>
+<button type="button" id="scenario-play-btn">Play Scenario</button>
+<button type="button" data-scenario="0">Preview 0</button>
+<button type="button" data-scenario="1">Preview 1</button>
+</div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>

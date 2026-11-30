@@ -1,0 +1,130 @@
+[
+  {
+    "key_points": [
+      "Anthropic draws an architectural distinction: workflows orchestrate LLMs and tools through predefined code paths, while agents are systems where LLMs dynamically direct their own processes and tool usage.",
+      "Agentic systems trade latency and cost for better task performance; developers should start with the simplest solution (single LLM calls with retrieval) and add complexity only when needed.",
+      "Successful implementations used simple, composable patterns rather than complex frameworks; developers are advised to start with LLM APIs directly and understand underlying code if using a framework."
+    ],
+    "notes_for_report": "Use as the practitioner baseline for defining Chat (single-turn dialogue/optimized single calls) vs Agent (dynamic, tool-using, multi-step) systems and for the technological-requirements section (tool use, orchestration, cost/latency tradeoffs).",
+    "published_at": "2024-12-19",
+    "publisher": "Anthropic Engineering",
+    "source_type": "blog",
+    "summary": "Anthropic's engineering guide, based on work with dozens of teams, defines agents as systems where LLMs dynamically direct their own processes and tool usage, distinct from workflows with predefined code paths. It advises starting with the simplest solution and only adding agentic complexity when the latency/cost tradeoff is justified. It documents common building blocks, workflow patterns, and guidance on when and how to use agent frameworks.",
+    "title": "Building effective AI agents",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+    "key_points": [
+      "OpenAI defines agents as systems that independently accomplish tasks on behalf of users, enabled by reasoning, multimodal interaction, and safety advances.",
+      "The Responses API combines Chat Completions simplicity with Assistants-style tool use, plus built-in web search, file search, and computer-use tools that connect models to the real world.",
+      "The Agents SDK supports single- and multi-agent orchestration with integrated observability for tracing execution, signaling a platform shift from dialogue APIs to agent infrastructure."
+    ],
+    "notes_for_report": "Use to show how leading labs are evolving the stack from dialogue-based Chat APIs toward autonomous action-taking agent platforms, and to enumerate concrete technological requirements (tool APIs, orchestration SDKs, observability).",
+    "published_at": "2025-03-11",
+    "publisher": "OpenAI",
+    "source_type": "blog",
+    "summary": "OpenAI's March 2025 product announcement introduces the Responses API, built-in tools (web search, file search, computer use), the Agents SDK for single- and multi-agent orchestration, and observability tooling. It frames agents as systems that independently accomplish tasks for users and positions these releases as the first building blocks of a platform for agents. It notes that productionizing agents previously required extensive prompt iteration and custom orchestration logic.",
+    "title": "New tools for building agents",
+    "url": "https://openai.com/index/new-tools-for-building-agents/"
+  },
+  {
+    "key_points": [
+      "Current agent benchmarks focus narrowly on accuracy while ignoring cost, producing needlessly complex and costly state-of-the-art agents and mistaken conclusions about accuracy gains.",
+      "Benchmarking needs of model developers vs downstream application builders are conflated, making it hard to choose the right agent for a given application.",
+      "Many benchmarks have inadequate holdout sets, causing shortcut-taking and overfitting; lack of standardization harms reproducibility. The authors propose jointly optimizing accuracy and cost.",
+      "Dialogue (Chat) evaluation vs real-world autonomous task evaluation require different metrics and methods."
+    ],
+    "notes_for_report": "Use to argue that Chat-style evaluation (accuracy on static tasks) is insufficient for Agents, and that future development must adopt cost-aware, holdout-rigorous, reproducible evaluation before autonomous systems can be trusted in production.",
+    "published_at": "2024-07-01",
+    "publisher": "Sayash Kapoor, Benedikt Stroebl, Zachary S. Siegel, Nitya Nadgir, Arvind Narayanan (Princeton University) / arXiv",
+    "source_type": "paper",
+    "summary": "This Princeton position paper analyzes current AI agent benchmarks and finds they overemphasize accuracy while ignoring cost, conflate model-developer and downstream-developer needs, use inadequate holdout sets that invite overfitting, and lack standardized, reproducible evaluation. It proposes jointly optimizing accuracy and cost and prescribes a framework to avoid overfitting. The goal is to spur development of agents that are useful in the real world, not just accurate on benchmarks.",
+    "title": "AI Agents That Matter",
+    "url": "https://arxiv.org/abs/2407.01502"
+  },
+  {
+    "key_points": [
+      "LM agents are framed as a new category of end users with their own needs, requiring specially built agent-computer interfaces (ACIs) rather than human-oriented UIs.",
+      "SWE-agent's custom ACI for creating/editing code, navigating repositories, and executing tests achieved state-of-the-art results on SWE-bench and HumanEvalFix at publication time.",
+      "Interface design materially affects agent behavior and performance, showing that autonomous action-taking demands different technological investments than dialogue systems."
+    ],
+    "notes_for_report": "Use as concrete evidence of the technological gap between Chat (text in/out) and Agent (computer use, tool interfaces, execution environments) paradigms, and of measurable progress on autonomous software-engineering tasks.",
+    "published_at": "2024-05-06",
+    "publisher": "John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, Ofir Press (Princeton University) / arXiv",
+    "source_type": "paper",
+    "summary": "This paper introduces SWE-agent, a system that lets language-model agents autonomously use computers to solve software engineering tasks via a custom agent-computer interface (ACI). The ACI improves code editing, repository navigation, and test execution, yielding state-of-the-art performance on SWE-bench and HumanEvalFix at the time. It argues LM agents are a new class of end users needing purpose-built interfaces.",
+    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "url": "https://arxiv.org/abs/2405.15793"
+  },
+  {
+    "key_points": [
+      "The survey proposes a two-dimensional classification: context-oriented vs inter-agent protocols, and general-purpose vs domain-specific protocols.",
+      "Protocols are compared on security, scalability, and latency, identifying gaps that must be closed for agents to collaborate and scale on complex real-world tasks.",
+      "Next-generation protocols need adaptability, privacy preservation, group-based interaction, layered architectures, and collective-intelligence infrastructure.",
+      "Multi-agent futures require standardized communication infrastructure far beyond what dialogue-based Chat systems need."
+    ],
+    "notes_for_report": "Use for the technological-requirements and future-implications sections: autonomous agent ecosystems need standardized, secure, scalable communication protocols, a requirement largely absent from dialogue-only Chat development.",
+    "published_at": "2025-04-23",
+    "publisher": "Yingxuan Yang, Huacan Chai, et al. / arXiv",
+    "source_type": "paper",
+    "summary": "This 2025 survey provides the first comprehensive analysis of AI agent communication protocols, proposing a classification across context-oriented vs inter-agent and general-purpose vs domain-specific dimensions. It compares protocols on security, scalability, and latency and outlines research directions including adaptability, privacy preservation, group interaction, and collective intelligence infrastructure. It addresses the lack of standard ways for agents to communicate with tools, data sources, and each other.",
+    "title": "A Survey of AI Agent Protocols",
+    "url": "https://arxiv.org/abs/2504.16736"
+  },
+  {
+    "key_points": [
+      "LLM-agent planning is taxonomized into task decomposition, plan selection, external modules, reflection, and memory.",
+      "Planning is the core capability separating autonomous agents from reactive dialogue systems, and each planning strategy carries distinct architectural requirements.",
+      "The survey discusses open challenges, indicating planning reliability remains a bottleneck for the Agent paradigm."
+    ],
+    "notes_for_report": "Use to detail the key technical difference between Chat (response generation) and Agent (planning, decomposition, reflection, memory) approaches and to ground claims about technological requirements.",
+    "published_at": "2024-02-05",
+    "publisher": "Xu Huang, Weiwen Liu, Xiaolong Chen, Xingmei Wang, Hao Wang, Defu Lian, et al. / arXiv",
+    "source_type": "paper",
+    "summary": "This survey gives the first systematic view of planning in LLM-based autonomous agents, covering work aimed at improving planning ability. It taxonomizes existing approaches into task decomposition, plan selection, external modules, reflection, and memory, analyzing each direction and discussing open challenges. Planning is presented as the central module that lets agents act autonomously rather than merely respond.",
+    "title": "Understanding the planning of LLM agents: A survey",
+    "url": "https://arxiv.org/abs/2402.02716"
+  },
+  {
+    "key_points": [
+      "LLM agents with goal-driven behavior and dynamic adaptation are positioned as a potential pathway toward artificial general intelligence.",
+      "The survey links architectural foundations, collaboration mechanisms, and evolutionary pathways, unifying fragmented research on agent methodology and applications.",
+      "It covers applications and challenges, supporting a balanced Chat-vs-Agent comparison of near-term utility vs long-term autonomy ambitions."
+    ],
+    "notes_for_report": "Use to frame the future-implications section: the Agent paradigm's goal-driven, adaptive behavior is tied to AGI ambitions, while also documenting applications and challenges that temper expectations.",
+    "published_at": "2025-03-27",
+    "publisher": "Junyu Luo, Weizhi Zhang, Ye Yuan, Yusheng Zhao, Junwei Yang, Yiyang Gu, et al. / arXiv",
+    "source_type": "paper",
+    "summary": "This 2025 survey systematically deconstructs LLM agent systems through a methodology-centered taxonomy connecting architectural foundations, collaboration mechanisms, and evolutionary pathways. It argues LLM agents with goal-driven behaviors and dynamic adaptation may represent a critical path toward AGI. It reviews methodologies, applications, and challenges across the agent literature.",
+    "title": "Large Language Model Agent: A Survey on Methodology, Applications and Challenges",
+    "url": "https://arxiv.org/abs/2503.21460"
+  },
+  {
+    "key_points": [
+      "AI performance on demanding benchmarks (MMMU, GPQA, SWE-bench) jumped sharply within a year (gains of 18.8, 48.9, and 67.3 percentage points), with SWE-bench gains directly reflecting agent-driven software-engineering progress.",
+      "Global private AI investment hit a record high, indicating strong industry momentum behind generative AI commercialization including agents.",
+      "The report's economy, science/medicine, policy, and public-opinion chapters provide data-driven context for the societal and governance implications of shifting from dialogue systems to autonomous actors."
+    ],
+    "notes_for_report": "Use as the authoritative research-institute data source for the report: benchmark trends quantify the Chat-to-Agent capability shift, investment data supports market-momentum claims, and policy/public-opinion chapters ground future-implications discussion.",
+    "published_at": "2025-04-07",
+    "publisher": "Stanford Institute for Human-Centered AI (HAI) — AI Index",
+    "source_type": "report",
+    "summary": "The Stanford HAI 2025 AI Index Report is a comprehensive data-driven overview of AI progress covering R&D, technical performance, responsible AI, economy, science and medicine, policy, education, and public opinion. It documents sharp year-over-year gains on demanding benchmarks including SWE-bench, record-high private AI investment, and growing policy attention. It is widely recognized as a trusted resource for policymakers, researchers, and industry.",
+    "title": "The 2025 AI Index Report",
+    "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report"
+  },
+  {
+    "title": "What Are AI Agents?",
+    "source_type": "blog",
+    "publisher": "IBM Think",
+    "published_at": "2024-07-03",
+    "url": "https://www.ibm.com/think/topics/ai-agents",
+    "summary": "IBM's enterprise explainer contrasts traditional LLMs, which produce responses bounded by training data, with agentic technology that uses backend tool calling to obtain up-to-date information, optimize workflows, and create subtasks autonomously to achieve complex goals. It describes agents as systems that store past interactions in memory, plan future actions, and adapt to user expectations over time. It outlines goal initialization, planning, and tool-use stages and positions agents as an enterprise evolution beyond dialogue-only generative AI.",
+    "key_points": [
+      "Traditional LLMs are bounded by training data and reasoning limitations, while AI (LLM) agents use autonomous tool calling to get current information, optimize workflows, and create subtasks toward complex goals.",
+      "Memory (storing past interactions) and planning future actions are presented as the core capabilities separating autonomous agents from dialogue-only Chat systems.",
+      "The enterprise framing shows the Chat-to-Agent shift as goal initialization, planning, and tool orchestration, with implications for auditability, cost-effectiveness, and governance."
+    ],
+    "notes_for_report": "Use as the industry voice contrasting Chat (bounded dialogue generation) with Agent (tool-using, memory-equipped, planning systems), supporting the key-differences and enterprise-implications sections alongside the Anthropic/OpenAI practitioner sources."
+  }
+]

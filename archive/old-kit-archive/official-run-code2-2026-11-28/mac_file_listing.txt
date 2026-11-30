@@ -1,0 +1,10 @@
+9641 ../meta_eval.json
+35457 ../workspace/subtask1/attempt2/judge_result.json
+16439 ../workspace/subtask1/attempt2/patch_1.diff
+192623 ../workspace/subtask1/attempt2/transcript.json
+30823 ../workspace/subtask1/attempt1/judge_result.json
+9832 ../workspace/subtask1/attempt1/patch_1.diff
+602452 ../workspace/subtask1/attempt1/transcript.json
+860443 ../.sii/conversation_logs/readable_bridge-yolo-1795904135675_training.json
+352 ../.sii/.gitignore
+809 ../.sii/todos/bridge-yolo-1795904135675.json

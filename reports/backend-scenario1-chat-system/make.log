@@ -1,0 +1,2 @@
+mkdir -p ./bin data logs
+g++ -std=c++17 -Wall -Wextra -Iinclude -o ./bin/chat_app src/main.cpp src/auth.cpp src/friends.cpp src/chat.cpp src/alias.cpp src/search.cpp src/concurrency.cpp -pthread

@@ -1,0 +1,3 @@
+Model: ResearchSystem_ChatVsAgent
+Average coverage: 0.0000
+==================================================
